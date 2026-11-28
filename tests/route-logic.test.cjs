@@ -70,9 +70,15 @@ test('skipping dinner add-on targets the Christmas venue, not its later return s
   assert.notEqual(route.destination, '天神駅');
 });
 
-test('ambiguous hotel routing stays unavailable until user enters the booking address', () => {
+test('verified hotel defaults enable routing while local overrides and unresolved hotels remain correct', () => {
   const leg = legs.find(leg => leg.from === 'd1-s2');
-  assert.equal(core.mapLink(leg, prefs()), null);
+  const verified = new URL(core.mapLink(leg, prefs()).href);
+  assert.match(verified.searchParams.get('destination'), /福岡中洲.*中洲3丁目6-19/);
+  const toTokyu = new URL(core.mapLink(legs.find(item => item.from === 'd4-s4'), prefs()).href);
+  assert.match(toTokyu.searchParams.get('destination'), /東急ステイ博多.*博多駅南1-11-11/);
+  const toBeppu = new URL(core.mapLink(legs.find(item => item.from === 'd5-s5'), prefs()).href);
+  assert.match(toBeppu.searchParams.get('destination'), /SKY Tower Sweet 4.*別府市浜町13-10/);
+  assert.equal(core.mapLink(legs.find(item => item.from === 'd6-s7'), prefs()), null);
   const settings = core.cleanPrefs({ hotels: { nakasu: '確認信上的日文地址' } });
   const url = new URL(core.mapLink(leg, settings).href);
   assert.equal(url.searchParams.get('origin'), '福岡空港 国際線旅客ターミナル');
@@ -105,4 +111,46 @@ test('malformed imported fields cannot become state keys or unchecked preference
   assert.equal(state['d1-s1'].timestamp, '');
   assert.equal(state.__proto__, undefined);
   assert.equal(core.cleanPrefs({ dinner: 'both' }).dinner, 'primary');
+});
+
+test('reminder completion survives backup round trips, including undoing an initially booked item', () => {
+  const current = core.cleanPrefs({ reservations: { flights: false, daidai: true } });
+  const restored = core.importPreferences(JSON.parse(JSON.stringify(current)), prefs());
+  assert.equal(restored.reservations.flights, false);
+  assert.equal(restored.reservations.daidai, true);
+  assert.equal(restored.reservations.hotels, true);
+  assert.equal(restored.reservations.sonic, false);
+});
+
+test('older or partial backups do not erase newer checklist choices', () => {
+  const current = core.cleanPrefs({ dinner: 'alternate', hotels: { blossom: '已確認的JR飯店地址' },
+    luggage: { 5: '隔日取件' }, reservations: { flights: false, sonic: true } });
+  const old = core.importPreferences({ dinner: 'alternate', hotels: { nakasu: '自己的地址' } }, current);
+  assert.deepEqual(old.reservations, current.reservations);
+  assert.equal(old.hotels.nakasu, '自己的地址');
+  const partial = core.importPreferences({ reservations: { sonic: false, teamlab: 'true', unknown: true } }, current);
+  assert.equal(partial.reservations.flights, false);
+  assert.equal(partial.reservations.sonic, false);
+  assert.equal(partial.reservations.teamlab, false);
+  assert.equal(partial.reservations.unknown, undefined);
+  assert.equal(partial.dinner, 'alternate');
+  assert.equal(partial.hotels.blossom, '已確認的JR飯店地址');
+  assert.equal(partial.luggage[5], '隔日取件');
+  const cleared = core.importPreferences({ hotels: { blossom: '' }, luggage: { 5: '' } }, current);
+  assert.equal(cleared.hotels.blossom, '');
+  assert.equal(cleared.luggage[5], '');
+  assert.deepEqual(cleared.reservations, current.reservations);
+});
+
+test('completed reminders move below pending items and undo restores original order', () => {
+  const items = ['flights', 'hotels', 'rakutenchi', 'daidai', 'sonic', 'teamlab'].map(id => ({ id }));
+  const settings = prefs();
+  const before = core.reservationOrder(items, settings).map(item => item.id);
+  assert.deepEqual(before, ['daidai', 'sonic', 'teamlab', 'flights', 'hotels', 'rakutenchi']);
+  settings.reservations.sonic = true;
+  assert.deepEqual(core.reservationOrder(items, settings).map(item => item.id),
+    ['daidai', 'teamlab', 'flights', 'hotels', 'rakutenchi', 'sonic']);
+  settings.reservations.sonic = false;
+  assert.deepEqual(core.reservationOrder(items, settings).map(item => item.id), before);
+  assert.deepEqual(items.map(item => item.id), ['flights', 'hotels', 'rakutenchi', 'daidai', 'sonic', 'teamlab']);
 });

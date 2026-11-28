@@ -11,6 +11,12 @@ body .stay-note input {
   border: 1px solid #c9c5b9; border-radius: 2px; background: #faf9f5;
   color: #302d27; font: inherit; font-size: 16px;
 }
+body .hotel-confirmed p { margin: .35rem 0; }
+body .hotel-confirmed .hotel-name { font-weight: 600; }
+body .hotel-confirmed .hotel-location { color: var(--text-primary); overflow-wrap: anywhere; }
+body .hotel-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+body .hotel-links a { color: var(--route-blue); text-underline-offset: .2em; }
+body .hotel-confirmed .hotel-edit-hint { color: var(--text-secondary); font-size: 14px; }
 body .alternative-control select { min-height: 44px; padding: .3rem; max-width: 100%; font: inherit; background: #faf9f5; color: #302d27; border: 1px solid #c9c5b9; }
 body .alternative-control > span { flex-basis: 100%; font-size: 14px; }
 body .is-skipped .note-text { color: #6b655b; }
@@ -164,6 +170,35 @@ body .skip-button:hover { text-decoration-color: currentColor; }
 body .storage-status { margin: .35rem 0; color: var(--text-secondary); font-size: 14px; }
 body .storage-status[data-state="error"],
 body .storage-status.is-error { color: var(--alert-rust); }
+
+/* The reminder list stays a quiet, paper-like checklist. */
+body .reservation-help { margin: .3rem 0; color: var(--text-secondary); font-size: 14px; }
+body .reservation-progress { margin: .2rem 0 .7rem; color: var(--stay-olive); font-size: 14px; }
+body .book-list { list-style: none; padding-left: 0; }
+body .book-list .reservation-item { margin: 0; }
+body .reservation-label {
+  display: flex; align-items: flex-start; gap: .7rem;
+  min-height: 44px; padding: .45rem 0; cursor: pointer;
+}
+body .reservation-check {
+  flex: 0 0 auto; width: 20px; height: 20px; margin: .32em 0 0;
+  accent-color: var(--stay-olive); cursor: pointer;
+}
+body .reservation-copy { min-width: 0; overflow-wrap: anywhere; line-height: 1.8; }
+body .reservation-item.is-complete .reservation-copy { color: #b5b2aa; filter: grayscale(1); }
+body .reservation-item.is-complete .reservation-copy :is(span, a) { color: inherit; }
+body .reservation-item.is-complete .reservation-check { accent-color: #96988f; }
+body .reservation-item:not(.is-complete) + .is-complete { margin-top: .6rem; padding-top: .5rem; border-top: 1px solid var(--border-cream); }
+body .reservation-item.is-complete .reservation-check:focus-visible + .reservation-copy { color: var(--text-secondary); }
+@media (hover: hover) {
+  body .reservation-item.is-complete:hover .reservation-copy { color: var(--text-secondary); }
+}
+
+@media print {
+  body .reservation-help { display: none; }
+  body .reservation-item.is-complete .reservation-copy { color: #777; }
+  body .reservation-label { break-inside: avoid; }
+}
 
 /* Two columns: check-in above the place on the left, roomy notes on the right. */
 body .stops-table {

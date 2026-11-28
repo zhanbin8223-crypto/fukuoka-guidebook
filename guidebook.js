@@ -3,12 +3,22 @@
 
   const STATE_KEY = 'fukuoka-guidebook-v1';
   const PREFS_KEY = 'fukuoka-guidebook-preferences-v2';
+  const RESERVATION_DEFAULTS = {
+    flights: true, hotels: true, rakutenchi: true, daidai: false, yoshizuka: false,
+    ikura: false, sushiei: false, gyotosakana: false, sonic: false, teamlab: false
+  };
   const HOTEL_KEYS = ['nakasu', 'hakata-tokyu', 'beppu-sky', 'blossom'];
   const HOTEL_NAMES = {
     'BREAKFAST HOTEL 中洲': 'nakasu',
     '東急博多': 'hakata-tokyu',
     'SKY Tower Beppu': 'beppu-sky',
     'JR Blossom 福岡': 'blossom'
+  };
+  // The user's three shared hotel links were matched to these official addresses on 2026-11-29.
+  const HOTEL_DEFAULTS = {
+    nakasu: 'The BREAKFAST HOTEL 福岡中洲 福岡県福岡市博多区中洲3丁目6-19',
+    'hakata-tokyu': '東急ステイ博多 福岡県福岡市博多区博多駅南1-11-11',
+    'beppu-sky': 'SKY Tower Sweet 4 大分県別府市浜町13-10'
   };
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const shortText = (value, max) => typeof value === 'string' ? value.slice(0, max) : '';
@@ -34,12 +44,47 @@
   }
 
   function cleanPrefs(raw) {
-    const result = { dinner: 'primary', hotels: Object.create(null), luggage: Object.create(null) };
+    const result = { dinner: 'primary', hotels: Object.create(null), luggage: Object.create(null),
+      reservations: { ...RESERVATION_DEFAULTS } };
     if (!isObject(raw)) return result;
     if (raw.dinner === 'alternate') result.dinner = 'alternate';
     HOTEL_KEYS.forEach(key => { result.hotels[key] = shortText(raw.hotels && raw.hotels[key], 300).trim(); });
     for (let day = 1; day <= 6; day++) result.luggage[day] = shortText(raw.luggage && raw.luggage[day], 500);
+    if (isObject(raw.reservations)) Object.keys(RESERVATION_DEFAULTS).forEach(key => {
+      if (Object.hasOwn(raw.reservations, key) && typeof raw.reservations[key] === 'boolean') {
+        result.reservations[key] = raw.reservations[key];
+      }
+    });
     return result;
+  }
+
+  function reservationOrder(items, prefs) {
+    return items.filter(item => !prefs.reservations[item.id])
+      .concat(items.filter(item => prefs.reservations[item.id]));
+  }
+
+  function importPreferences(raw, current) {
+    const imported = cleanPrefs(current);
+    if (!isObject(raw)) return imported;
+    if (raw.dinner === 'primary' || raw.dinner === 'alternate') imported.dinner = raw.dinner;
+    if (isObject(raw.hotels)) HOTEL_KEYS.forEach(key => {
+      if (Object.hasOwn(raw.hotels, key) && typeof raw.hotels[key] === 'string') {
+        imported.hotels[key] = shortText(raw.hotels[key], 300).trim();
+      }
+    });
+    if (isObject(raw.luggage)) for (let day = 1; day <= 6; day++) {
+      if (Object.hasOwn(raw.luggage, day) && typeof raw.luggage[day] === 'string') {
+        imported.luggage[day] = shortText(raw.luggage[day], 500);
+      }
+    }
+    if (isObject(raw.reservations)) {
+      Object.keys(RESERVATION_DEFAULTS).forEach(key => {
+        if (Object.hasOwn(raw.reservations, key) && typeof raw.reservations[key] === 'boolean') {
+          imported.reservations[key] = raw.reservations[key];
+        }
+      });
+    }
+    return imported;
   }
 
   function isActive(stop, state, prefs) {
@@ -88,8 +133,9 @@
       const key = HOTEL_NAMES[value];
       if (!key) return value;
       hotelCount++;
-      if (!prefs.hotels[key]) { unresolved = true; return value; }
-      return prefs.hotels[key];
+      const address = hotelLocation(key, prefs);
+      if (!address) { unresolved = true; return value; }
+      return address;
     }
     const origin = place(leg.origin);
     const destination = place(leg.destination);
@@ -101,7 +147,11 @@
     return { href: 'https://www.google.com/maps/dir/?' + query, mode };
   }
 
-  const core = { cleanState, cleanPrefs, isActive, daySequence, japanDate, routeFor, mapLink };
+  function hotelLocation(key, prefs) {
+    return prefs.hotels[key] || HOTEL_DEFAULTS[key] || '';
+  }
+
+  const core = { cleanState, cleanPrefs, reservationOrder, importPreferences, isActive, daySequence, japanDate, routeFor, mapLink };
   if (typeof module !== 'undefined' && module.exports) module.exports = core;
   if (typeof document === 'undefined') return;
 
@@ -126,6 +176,13 @@
   let state = cleanState(readStored(STATE_KEY), stops);
   let prefs = cleanPrefs(readStored(PREFS_KEY));
   let storageBlocked = Boolean(storageProblem);
+  const reservationList = document.querySelector('.book-list');
+  const reservations = Array.from(document.querySelectorAll('.reservation-item')).map(row => ({
+    id: row.dataset.reservation, row, check: row.querySelector('.reservation-check'),
+    badge: row.querySelector('.reservation-status'),
+    originalStatus: row.querySelector('.reservation-status').textContent,
+    originalBadgeClass: row.querySelector('.reservation-status').className
+  }));
 
   function status(message, error) {
     storageStatus.textContent = message;
@@ -136,7 +193,7 @@
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
-      status('打卡與個人備註已保存在這部裝置；可匯出備份帶到另一部手機。', false);
+      status('勾選與個人備註已保存在這部裝置；可匯出備份帶到另一部手機。', false);
       return true;
     } catch (error) {
       status('目前變更只保留在這個頁面，尚未保存到裝置。請按「備註備份」下載後再關閉。', true);
@@ -162,6 +219,22 @@
     return '已打卡 ' + new Intl.DateTimeFormat('zh-TW', {
       timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
     }).format(new Date(item.timestamp)) + '（日本）';
+  }
+  function renderReservations() {
+    reservations.forEach(item => {
+      const complete = prefs.reservations[item.id] === true;
+      item.check.checked = complete;
+      item.row.classList.toggle('is-complete', complete);
+      item.badge.textContent = complete ? '✓ 已處理' : item.originalStatus;
+      item.badge.className = complete ? 'reservation-status booked-badge' : item.originalBadgeClass;
+    });
+    const ordered = reservationOrder(reservations, prefs);
+    if (ordered.some((item, index) => reservationList.children[index] !== item.row)) {
+      ordered.forEach(item => reservationList.append(item.row));
+    }
+    const done = reservations.filter(item => prefs.reservations[item.id]).length;
+    const progress = document.getElementById('reservation-progress');
+    if (progress) progress.textContent = '待處理 ' + (reservations.length - done) + ' 項 · 已處理 ' + done + ' 項';
   }
   function applyRows() {
     stops.forEach(stop => {
@@ -238,32 +311,52 @@
           links.append(externalLink(map.mode === 'walking' ? '開啟這一段步行路線 ↗' : map.mode === 'driving' ? '查看這一段車程 ↗' : '開啟這一段大眾運輸 ↗', map.href));
           details.append(links);
           details.append(element('p', 'leg-meta', '起點：' + new URL(map.href).searchParams.get('origin') + ' → 終點：' + new URL(map.href).searchParams.get('destination')));
+        } else if (leg.from === 'd4-s1') {
+          const transfer = element('div', 'leg-links');
+          const parts = [
+            { from: 'hotel-bag-1', kind: 'walk', origin: leg.origin, destination: 'BREAKFAST HOTEL 中洲', mapReady: true },
+            { from: 'hotel-bag-2', kind: 'subway', origin: 'BREAKFAST HOTEL 中洲', destination: '東急博多', mapReady: true }
+          ];
+          parts.forEach((part, i) => {
+            const link = mapLink(part, prefs);
+            if (link) transfer.append(externalLink(i ? '再前往東急 STAY 博多' : '先回中洲飯店取行李', link.href));
+          });
+          details.append(transfer);
         } else if (leg.kind !== 'end' && (HOTEL_NAMES[leg.origin] || HOTEL_NAMES[leg.destination])) {
-          details.append(element('p', 'leg-meta', leg.from === 'd4-s1'
-            ? '此段需先回原飯店取行李，再到新飯店；請依兩間訂房地址分段移動。'
-            : '請在「今晚住宿／行李」填入飯店正式名稱或地址，再啟用這段導航。'));
+          details.append(element('p', 'leg-meta', '請在「今晚住宿／行李」填入飯店正式名稱或地址，再啟用這段導航。'));
         }
         let uncertainty = leg.uncertainty;
         const hotelKeys = [HOTEL_NAMES[leg.origin], HOTEL_NAMES[leg.destination]].filter(Boolean);
-        if (hotelKeys.length && hotelKeys.every(key => prefs.hotels[key])) {
-          uncertainty = uncertainty.replace('飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。', '飯店名稱／地址採用你在本機填入的訂房資料。');
+        if (hotelKeys.length && hotelKeys.every(key => hotelLocation(key, prefs))) {
+          const customized = hotelKeys.some(key => prefs.hotels[key] && prefs.hotels[key] !== HOTEL_DEFAULTS[key]);
+          const addressNote = customized
+            ? '導航採用你在本機填入的飯店名稱／地址；若更換住宿，請重新確認出口與步行路線。'
+            : '飯店地址已依你提供的住宿連結及官方網站核對（2026/11/29）。';
+          uncertainty = uncertainty.replace('飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。', addressNote);
         }
         if (uncertainty) details.append(element('p', 'leg-meta', uncertainty));
         if (leg.sources.length) {
           const sources = element('div', 'leg-links leg-sources');
           leg.sources.forEach(source => sources.append(externalLink(source.label + ' ↗', source.url)));
           details.append(sources);
-          details.append(element('p', 'leg-meta', '資料查核：' + data.verifiedAt + '；實際班次與運行請看官方當日資訊。'));
+          details.append(element('p', 'leg-meta', '資料查核：' + (leg.verifiedAt || data.verifiedAt) + '；實際班次與運行請看官方當日資訊。'));
         }
         host.append(details);
       });
     }
   }
   function applyPreferences() {
-    document.querySelectorAll('.hotel-address').forEach(input => { input.value = prefs.hotels[input.dataset.hotel] || ''; });
+    document.querySelectorAll('.hotel-address').forEach(input => { input.value = hotelLocation(input.dataset.hotel, prefs); });
     document.querySelectorAll('.luggage-note').forEach(input => { input.value = prefs.luggage[input.dataset.day] || ''; });
   }
-  function refresh() { applyRows(); renderProgress(); renderLegs(); }
+  function refresh() { applyRows(); renderProgress(); renderLegs(); renderReservations(); }
+
+  reservations.forEach(item => item.check.addEventListener('change', () => {
+    prefs.reservations[item.id] = item.check.checked;
+    save(); renderReservations();
+    // Keep keyboard focus on the same control after its row moves.
+    item.check.focus({ preventScroll: true });
+  }));
 
   stops.forEach(stop => {
     stop.row.querySelector('.stop-check').addEventListener('change', event => {
@@ -310,7 +403,7 @@
     link.href = url; link.download = 'fukuoka-notes-' + japanDate(new Date()) + '.json';
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-    status('備份已準備下載，包含打卡、個人備註、住宿與行李設定。請確認檔案已下載完成。', false);
+    status('備份已準備下載，包含預訂提醒勾選、打卡、個人備註、住宿與行李設定。請確認檔案已下載完成。', false);
   });
   const importFile = document.getElementById('import-file');
   document.getElementById('import-notes').addEventListener('click', () => importFile.click());
@@ -326,7 +419,7 @@
       if (!isObject(raw) || (!modern && !stops.some(stop => isObject(raw[stop.id])))) throw new Error('找不到可匯入的福岡行程資料。');
       const imported = cleanState(raw, stops);
       state = Object.assign(Object.create(null), state, imported);
-      if (modern) prefs = cleanPrefs(payload.preferences);
+      if (modern) prefs = importPreferences(payload.preferences, prefs);
       storageBlocked = false;
       const saved = save();
       applyPreferences(); refresh();

@@ -27,12 +27,12 @@ window.FUKUOKA_TRANSIT = {
       "title": "國際線航廈 → 中洲飯店",
       "origin": "福岡空港 国際線旅客ターミナル",
       "destination": "BREAKFAST HOTEL 中洲",
-      "summary": "免費航廈接駁後，搭空港線至中洲川端，再步行依訂房地址入住。",
+      "summary": "免費航廈接駁後，搭空港線至中洲川端，由4號出口步行約2分鐘到 The BREAKFAST HOTEL 福岡中洲。",
       "steps": [
         "國際線到達大廳出站後，依「国内線連絡バス」標示到接駁乘車處；官網目前列國際線5號乘車處。",
         "搭免費連絡巴士到國內線，再進地下鐵「福岡空港」站。",
         "搭空港線往「姪浜・唐津方面」，在「中洲川端」下車。",
-        "依訂房憑證確認 BREAKFAST HOTEL 中洲的正式名稱與地址，再選出口步行。"
+        "中洲川端從4號出口到地面，步行約2分鐘至 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19）。"
       ],
       "warnings": [
         "國際線沒有直接相連的地下鐵月台。",
@@ -50,11 +50,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d1-s2"
+      "from": "d1-s2",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d1-s5",
@@ -64,7 +69,7 @@ window.FUKUOKA_TRANSIT = {
       "destination": "水炊き橙 大濠公園店 福岡市中央区大手門1-8-14",
       "summary": "晚餐訂位成立後優先赴約；搭空港線到大濠公園。",
       "steps": [
-        "依飯店位置步行至「中洲川端」站。",
+        "從 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19）步行約2分鐘至中洲川端站4號出口。",
         "搭空港線往「姪浜・唐津方面」，在「大濠公園」下車。",
         "步行至大手門1-8-14的水炊き橙；核對預約店名。"
       ],
@@ -79,11 +84,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "水炊き橙店家預約與地址",
           "url": "https://www.tablecheck.com/ja/daidai"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d1-s3"
+      "from": "d1-s3",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d1-s4",
@@ -117,31 +127,36 @@ window.FUKUOKA_TRANSIT = {
       "title": "市集後 → 回中洲飯店",
       "origin": "博多駅",
       "destination": "BREAKFAST HOTEL 中洲",
-      "summary": "從博多搭空港線回中洲川端；若停留中洲，直接依飯店地址步行。",
+      "summary": "從博多搭空港線回中洲川端，由4號出口步行約2分鐘回飯店。",
       "steps": [
         "從博多站搭空港線往「姪浜・唐津方面」。",
-        "「中洲川端」下車，依訂房地址步行回飯店。"
+        "中洲川端下車，從4號出口步行至 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19）。"
       ],
       "warnings": [],
       "sources": [
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d1-s4"
+      "from": "d1-s4",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d2-s2",
       "kind": "subway",
-      "title": "中洲川端 → 天神美食小巷",
-      "origin": "中洲川端駅",
+      "title": "中洲飯店 → 天神美食小巷",
+      "origin": "BREAKFAST HOTEL 中洲",
       "destination": "水鏡天満宮横丁 福岡市中央区天神",
-      "summary": "空港線到天神，再步行到水鏡天滿宮旁巷弄。",
+      "summary": "先步行約2分鐘到中洲川端，再搭空港線到天神及步行至水鏡天滿宮旁巷弄。",
       "steps": [
-        "住宿出發後先到中洲川端站。",
+        "從 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19）走到中洲川端站4號出口。",
         "搭空港線往「姪浜・唐津方面」，下一站「天神」下車。",
         "地面步行到「水鏡天満宮」旁的水鏡天満宮横丁。"
       ],
@@ -152,11 +167,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
         }
       ],
-      "uncertainty": "飯店到中洲川端站的出口與步行段仍須依訂房地址確認。",
+      "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": true,
-      "from": "d2-s1"
+      "from": "d2-s1",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d2-s3",
@@ -326,18 +346,23 @@ window.FUKUOKA_TRANSIT = {
       "summary": "先步行到天神站，搭1站空港線回中洲川端。",
       "steps": [
         "天神站搭空港線往「福岡空港方面」。",
-        "中洲川端站下車，依訂房地址回飯店。"
+        "中洲川端站下車，由4號出口步行約2分鐘回 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19）。"
       ],
       "warnings": [],
       "sources": [
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d2-s8"
+      "from": "d2-s8",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": null,
@@ -345,15 +370,21 @@ window.FUKUOKA_TRANSIT = {
       "title": "今晚回到中洲飯店",
       "origin": "BREAKFAST HOTEL 中洲",
       "destination": "BREAKFAST HOTEL 中洲",
-      "summary": "回飯店休息，準備明天的太宰府行程。",
+      "summary": "今晚住 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19），休息並準備明天的太宰府行程。",
       "steps": [
         "確認明日太宰府路線與天氣後休息。"
       ],
       "warnings": [],
-      "sources": [],
+      "sources": [
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
+        }
+      ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d2-s9"
+      "from": "d2-s9",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d3-s2",
@@ -635,7 +666,7 @@ window.FUKUOKA_TRANSIT = {
       "summary": "晚餐／加碼後，從博多搭空港線回中洲川端。",
       "steps": [
         "博多站搭空港線往「姪浜・唐津方面」。",
-        "中洲川端下車，依訂房地址步行回飯店。"
+        "中洲川端下車，由4號出口步行約2分鐘回 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19）。"
       ],
       "warnings": [
         "今晚仍住中洲；明早才退房換宿。"
@@ -644,11 +675,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d3-s11"
+      "from": "d3-s11",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d4-s2",
@@ -656,35 +692,43 @@ window.FUKUOKA_TRANSIT = {
       "title": "早餐 → 中洲取行李 → 博多寄放",
       "origin": "魚ト肴 いとおかし 福岡市中央区春吉3-25-27",
       "destination": "東急博多",
-      "summary": "早餐後先回原飯店退房取行李，再往博多新飯店寄放。",
+      "summary": "早餐後回 The BREAKFAST HOTEL 福岡中洲退房取行李，再搭空港線到博多，前往東急ステイ博多寄放。",
       "steps": [
-        "依原訂房地址步行回BREAKFAST HOTEL中洲，完成退房。",
-        "步行至中洲川端站，搭空港線往福岡空港方面，在博多下車。",
-        "依新飯店訂房地址前往東急博多寄放行李。"
+        "步行回 The BREAKFAST HOTEL 福岡中洲（中洲3丁目6-19），完成退房並取行李。",
+        "由飯店步行約2分鐘到中洲川端站4號出口，搭空港線往福岡空港方面，在博多下車。",
+        "博多站由東5號出口步行約7分鐘至東急ステイ博多（博多駅南1-11-11），寄放行李。"
       ],
       "warnings": [
-        "寄放行李與步行找飯店都要留時間。",
-        "出發前核對訂房憑證上的完整分店名稱與地址。"
+        "退房、寄放行李與站內移動都要留時間；行李寄放依飯店規定。"
       ],
       "sources": [
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "The BREAKFAST HOTEL 福岡中洲官方交通",
+          "url": "https://www.resorts.co.jp/fukuoka-nakasu/access"
+        },
+        {
+          "label": "東急ステイ博多官方交通",
+          "url": "https://www.tokyustay.co.jp/hotel/HT/"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d4-s1"
+      "from": "d4-s1",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d4-s3",
       "kind": "mixed",
-      "title": "博多 → 東鄉 → 宗像大社",
-      "origin": "博多駅",
+      "title": "東急ステイ博多 → 東鄉 → 宗像大社",
+      "origin": "東急博多",
       "destination": "宗像大社 辺津宮 福岡県宗像市田島2331",
-      "summary": "JR鹿兒島本線到東鄉，轉玄海BRT至宗像大社前。",
+      "summary": "飯店步行至博多站，搭JR鹿兒島本線到東鄉，轉玄海BRT至宗像大社前。",
       "steps": [
-        "完成飯店寄放後回博多站JR在來線閘門。",
+        "從東急ステイ博多（博多駅南1-11-11）步行約8分鐘到博多站筑紫口，再進JR在來線閘門。",
         "搭鹿児島本線往小倉、門司港方向，確認列車停靠「東郷」。",
         "東郷出閘後走「宗像大社口」，到「東郷駅前」站牌。",
         "搭ふれあいバス玄海線BRT「G01 赤間駅行」，在宗像大社前下車。"
@@ -702,11 +746,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "宗像玄海BRT：2026年10月改正",
           "url": "https://www.city.munakata.lg.jp/kiji00310284/3_10284_17241_up_gus4basd.pdf"
+        },
+        {
+          "label": "東急ステイ博多官方交通",
+          "url": "https://www.tokyustay.co.jp/hotel/HT/"
         }
       ],
       "uncertainty": "12/11列車、BRT銜接及去道之駅的加碼未完成逐班確認。",
       "mapReady": true,
-      "from": "d4-s2"
+      "from": "d4-s2",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d4-s4",
@@ -749,11 +798,11 @@ window.FUKUOKA_TRANSIT = {
       "title": "宮地嶽 → 福間 → 博多飯店",
       "origin": "宮地嶽神社 福岡県福津市宮司元町7-1",
       "destination": "東急博多",
-      "summary": "巴士或計程車回福間，再搭JR回博多。",
+      "summary": "巴士或計程車回福間，再搭JR回博多，從筑紫口步行至東急ステイ博多。",
       "steps": [
         "下參道到宮地嶽神社前站，搭往福間站方向巴士；班次不順可改計程車。",
         "福間站搭鹿児島本線往博多方向，在博多下車。",
-        "依東急博多的訂房地址入住。"
+        "博多站由筑紫口出站，步行約8分鐘至東急ステイ博多（博多駅南1-11-11）入住。"
       ],
       "warnings": [
         "看完夕陽後還要搭巴士與JR回博多，入住時間請預留交通緩衝。"
@@ -762,11 +811,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "宮地嶽神社官方交通",
           "url": "https://www.miyajidake.or.jp/access"
+        },
+        {
+          "label": "東急ステイ博多官方交通",
+          "url": "https://www.tokyustay.co.jp/hotel/HT/"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。 回程班次與完整門到門時間待核。",
       "mapReady": false,
-      "from": "d4-s4"
+      "from": "d4-s4",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d4-s6",
@@ -774,8 +828,9 @@ window.FUKUOKA_TRANSIT = {
       "title": "博多飯店 → 元村天神西通店",
       "origin": "東急博多",
       "destination": "牛かつもと村 福岡天神西通り店",
-      "summary": "依飯店位置回博多地鐵站，空港線到天神後步行。",
+      "summary": "由飯店步行約7分鐘到博多站東5號出口，搭空港線到天神後步行至餐廳。",
       "steps": [
+        "從東急ステイ博多（博多駅南1-11-11）走到博多站東5號出口，進地下鐵空港線閘門。",
         "博多站搭空港線往姪浜、唐津方面，天神下車。",
         "步行到牛かつもと村福岡天神西通り店，核對完整分店名稱。"
       ],
@@ -786,11 +841,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "東急ステイ博多官方交通",
+          "url": "https://www.tokyustay.co.jp/hotel/HT/"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d4-s5"
+      "from": "d4-s5",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d4-s7",
@@ -842,10 +902,10 @@ window.FUKUOKA_TRANSIT = {
       "title": "聖誕會場 → 回博多飯店",
       "origin": "天神駅",
       "destination": "東急博多",
-      "summary": "若在天神，空港線回博多；若已在博多，依飯店地址步行。",
+      "summary": "若在天神，搭空港線回博多；由東5號出口步行約7分鐘回東急ステイ博多。",
       "steps": [
         "天神站搭空港線往福岡空港方面，博多下車。",
-        "依訂房地址回東急博多。"
+        "博多站由東5號出口步行至東急ステイ博多（博多駅南1-11-11）。"
       ],
       "warnings": [
         "明天退房與長濱市場出發前，要確認大行李寄放及領取安排。"
@@ -854,11 +914,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "東急ステイ博多官方交通",
+          "url": "https://www.tokyustay.co.jp/hotel/HT/"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d4-s8"
+      "from": "d4-s8",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d5-s2",
@@ -866,25 +931,30 @@ window.FUKUOKA_TRANSIT = {
       "title": "博多飯店 → 長濱鮮魚市場",
       "origin": "東急博多",
       "destination": "福岡市中央卸売市場鮮魚市場 福岡市中央区長浜3丁目",
-      "summary": "空港線到赤坂，再步行到市場活動入口。",
+      "summary": "由東急ステイ博多步行至博多站，搭空港線到赤坂，再步行到市場活動入口。",
       "steps": [
-        "依飯店位置走到博多站，搭空港線往姪浜、唐津方面。",
+        "從東急ステイ博多（博多駅南1-11-11）步行約7分鐘至博多站東5號出口，搭空港線往姪浜、唐津方面。",
         "赤坂站下車，往長浜3丁目鮮魚市場步行。",
         "市民感謝日入場口依當日現場指示。"
       ],
       "warnings": [
         "拖行李去市場會影響後續轉車；寄放可否跨日須先問飯店。",
-        "前往市場要搭地鐵再步行，請依飯店位置提早出發。"
+        "請將飯店至博多站、赤坂至市場的步行時間一起算入。"
       ],
       "sources": [
         {
           "label": "福岡市地下鐵路線與方向",
           "url": "https://subway.city.fukuoka.lg.jp/schedule/"
+        },
+        {
+          "label": "東急ステイ博多官方交通",
+          "url": "https://www.tokyustay.co.jp/hotel/HT/"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。 市場當日入口與09:30抵達時間待核。",
       "mapReady": false,
-      "from": "d5-s1"
+      "from": "d5-s1",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d5-s3",
@@ -998,22 +1068,28 @@ window.FUKUOKA_TRANSIT = {
     },
     {
       "to": "d5-s6",
-      "kind": "mixed",
-      "title": "とよ常 → SKY Tower Beppu",
+      "kind": "walk",
+      "title": "とよ常 → SKY Tower Sweet 4",
       "origin": "とよ常 本店 大分県別府市北浜2-12-24",
       "destination": "SKY Tower Beppu",
-      "summary": "先依訂房憑證確認地址，再決定步行或計程車。",
+      "summary": "步行前往浜町13-10的 SKY Tower Sweet 4；行李多或疲累可搭計程車。",
       "steps": [
-        "比對訂房憑證完整名稱、地址與入住方式。",
-        "確認位置後再選步行或計程車；必要時把地址出示司機。"
+        "餐後以「SKY Tower Sweet 4 大分県別府市浜町13-10」導航前往飯店。",
+        "步行或搭計程車抵達；入住方式依訂單說明。"
       ],
       "warnings": [
-        "出發前核對訂房憑證上的完整名稱與地址。"
+        "步行與計程車時間請以當下導航為準。"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "label": "SKY Tower Sweet 4 官方地址",
+          "url": "https://skyclub.co.jp/hotel/tower-sweet-4/"
+        }
+      ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d5-s5"
+      "from": "d5-s5",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": null,
@@ -1021,15 +1097,21 @@ window.FUKUOKA_TRANSIT = {
       "title": "今晚住別府",
       "origin": "SKY Tower Beppu",
       "destination": "SKY Tower Beppu",
-      "summary": "今晚住別府，入住後泡湯休息。",
+      "summary": "今晚住 SKY Tower Sweet 4（浜町13-10），入住後休息。",
       "steps": [
         "確認明早纜車運行狀態、寄放行李與回程列車。"
       ],
       "warnings": [],
-      "sources": [],
+      "sources": [
+        {
+          "label": "SKY Tower Sweet 4 官方地址",
+          "url": "https://skyclub.co.jp/hotel/tower-sweet-4/"
+        }
+      ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。",
       "mapReady": false,
-      "from": "d5-s6"
+      "from": "d5-s6",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d6-s2",
@@ -1037,9 +1119,9 @@ window.FUKUOKA_TRANSIT = {
       "title": "別府住宿 → 鶴見岳纜車",
       "origin": "SKY Tower Beppu",
       "destination": "別府ロープウェイ 別府高原駅",
-      "summary": "先到別府站西口，36路到纜車山麓站。",
+      "summary": "從浜町飯店先到別府站西口，再搭36路到纜車山麓站。",
       "steps": [
-        "依實際住宿地址前往別府站西口。",
+        "從 SKY Tower Sweet 4（浜町13-10）步行或搭計程車前往別府站西口。",
         "西口1號乘車處搭亀の井36路往湯布院方向，在「別府ロープウェイ」下車。",
         "到山麓「別府高原駅」購票，再搭纜車上鶴見岳。"
       ],
@@ -1064,11 +1146,16 @@ window.FUKUOKA_TRANSIT = {
         {
           "label": "別府纜車冬季營運與票價",
           "url": "https://www.beppu-ropeway.co.jp/price/"
+        },
+        {
+          "label": "SKY Tower Sweet 4 官方地址",
+          "url": "https://skyclub.co.jp/hotel/tower-sweet-4/"
         }
       ],
       "uncertainty": "飯店正式名稱、分店與地址待依訂房憑證核對；不提供猜測定位。 10:00退房到10:30纜車站的可行性待核。",
       "mapReady": false,
-      "from": "d6-s1"
+      "from": "d6-s1",
+      "verifiedAt": "2026-11-29"
     },
     {
       "to": "d6-s3",

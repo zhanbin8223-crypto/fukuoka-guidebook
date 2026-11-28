@@ -1,7 +1,7 @@
 /* Offline snapshot for this guidebook only. Bump VERSION when assets change. */
 'use strict';
 
-const VERSION = '2026-11-28-1';
+const VERSION = '2026-11-29-1';
 const SCOPE_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = `fukuoka-guidebook-offline:${SCOPE_URL.pathname}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
@@ -10,6 +10,16 @@ const ASSET_URLS = [
   './guidebook.css',
   './guidebook.js',
   './transit-data.js',
+  './assets/photos/01.jpg',
+  './assets/photos/02.jpg',
+  './assets/photos/03.jpg',
+  './assets/photos/04.jpg',
+  './assets/photos/05.jpg',
+  './assets/photos/06.jpg',
+  './assets/photos/07.jpg',
+  './assets/photos/08.jpg',
+  './assets/photos/09.jpg',
+  './assets/photos/10.jpg',
 ].map(path => new URL(path, SCOPE_URL).href);
 const INDEX_URL = ASSET_URLS[0];
 
