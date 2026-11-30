@@ -45,7 +45,10 @@ test('new trip checkboxes move reminders to the bottom, fade and persist',()=>{
     assert.match(first.textContent,/橙/);
     first.querySelector('input').click();
     assert.match(root.firstElementChild.textContent,/吉塚/);
-    assert.equal(first.classList.contains('is-complete'),true);
+    const moved=Array.from(root.querySelectorAll('.reminder')).find(node=>node.textContent.includes('橙 12/8'));
+    assert.ok(moved,'Completed reminder remains in the list');
+    assert.equal(moved.classList.contains('is-complete'),true);
+    assert.equal(moved.querySelector('input').checked,true);
     const persisted=dom.window.localStorage.getItem('travel-journal:fukuoka-2026:v1');
     const reload=boot(persisted);
     try{
