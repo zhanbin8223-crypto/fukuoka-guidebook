@@ -57,7 +57,9 @@ test('all 53 travel legs render, skippable stops reroute, dinner alternative swi
   try {
     const doc = app.window.document;
     assert.equal(doc.querySelectorAll('.stop-row').length, 53);
-    assert.equal(doc.querySelectorAll('.leg-details').length, 53);
+    // The unselected Ikura alternative is intentionally inactive, so 52 legs are shown.
+    assert.equal(doc.querySelectorAll('.leg-details').length, 52);
+    assert.equal(doc.querySelector('[data-stop-id="d6-s9"] .leg-details'), null);
     assert.equal(doc.querySelectorAll('.reservation-check').length, 10);
     for(const stop of ['d6-s5', 'd6-s6']) doc.querySelector('[data-stop-id="'+stop+'"] .skip-button').click();
     const adjusted = doc.querySelector('[data-stop-id="d6-s4"] .leg-details');
