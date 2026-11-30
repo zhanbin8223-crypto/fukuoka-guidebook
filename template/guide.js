@@ -196,6 +196,15 @@
   function renderDay(day,i) {
     const chapter=E('article','chapter');chapter.id='day-'+(i+1);
     const head=E('div','chapter-head');
+    // Use one quiet photograph from the day. day.background can override it.
+    const hero=day.background === 'none' ? '' : (day.background || (day.photos && day.photos[0] && day.photos[0].src));
+    if(hero && typeof hero === 'string') {
+      const back=E('img','chapter-backdrop');
+      back.src=hero; back.alt=''; back.loading='lazy';
+      back.setAttribute('aria-hidden','true');
+      head.classList.add('has-photo');
+      head.append(back);
+    }
     const title=E('div');title.append(E('div','day-number','DAY '+String(i+1).padStart(2,'0')));
     title.append(E('h2','',day.title || '第 '+(i+1)+' 天'));head.append(title);
     head.append(E('p','date',day.dateLabel || day.date || ''));chapter.append(head);
