@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ed">
+<title>旅遊行事曆｜我的旅行手帳</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="./guide.css?v=2">
+<link rel="stylesheet" href="./calendar.css?v=1">
+</head><body>
+<main class="calendar-page">
+  <nav class="topnav"><a class="brand" href="../trips/">◈ 我的旅行書庫</a><a href="../trips/fukuoka-2026/template-view.html" id="trip-back-link">返回旅行手冊</a></nav>
+  <header class="calendar-header"><div class="kicker">TRAVEL JOURNAL · CALENDAR</div>
+    <h1>行事曆・行程調整</h1>
+    <p id="calendar-trip" class="sub">讀取旅行中……</p>
+    <p class="intro">一次只編輯一個行程。訂位、機票及住宿不會自動覆蓋或重複建立。</p>
+  </header>
+  <section aria-label="Google 行事曆連線">
+    <h2 class="section-label">連接你的 Google 行事曆</h2>
+    <p>無需授權也可以用「預填到 Google 行事曆」建立新事件；需要在本站直接新增或修改時，才連接 Google 授權。</p>
+    <div class="cal-settings">
+      <label for="google-client-id">Google OAuth 網頁用戶端 ID（只存於這個瀏覽器，並非密碼）</label>
+      <input id="google-client-id" type="text" autocomplete="off" placeholder="xxxxxxxxxxxx-xxxx.apps.googleusercontent.com">
+      <div class="cal-buttons"><button type="button" id="calendar-connect">連接 Google 行事曆</button><button type="button" id="calendar-disconnect" disabled>中斷這次連線</button></div>
+    </div>
+    <p id="auth-status" class="storage-note" aria-live="polite">尚未連接。請先設定 Google OAuth，再按連接；所有 Google 資料只在瀏覽器處理。</p>
+    <details class="setup-help"><summary>第一次使用：如何開通 Google 授權？</summary>
+      <ol>
+        <li>登入 Google Cloud Console，建立專案並啟用 Google Calendar API。</li>
+        <li>在 Google Auth Platform 設定 OAuth 同意畫面。個人測試用途請把自己的 Google 帳號加入測試使用者。</li>
+        <li>新增「Web application」OAuth 用戶端 ID。Authorized JavaScript origins 填 <code>https://zhanbin8223-crypto.github.io</code>（不包含路徑）。</li>
+        <li>複製用戶端 ID 到上面欄位後按「連接」，在 Google 畫面自行同意行事曆存取。</li>
+      </ol>
+      <p>這裡只接受 OAuth Client ID，<strong>不要填入 Client Secret、密碼或 API 金鑰</strong>。網站不儲存 Google 存取權杖，重新開頁可能需要再次授權。</p>
+      <p><a href="https://developers.google.com/workspace/calendar/api/quickstart/js" target="_blank" rel="noopener noreferrer">Google 官方設定說明 ↗</a></p>
+    </details>
+  </section>
+  <section aria-label="選擇旅行行程">
+    <h2 class="section-label">選擇要新增／修改的行程</h2>
+    <label for="trip-stop">這趟旅行的行程點</label>
+    <select id="trip-stop"></select>
+    <form id="calendar-form">
+      <div class="cal-field"><label for="event-title">事件標題</label><input type="text" id="event-title" maxlength="160" required></div>
+      <div class="cal-grid">
+        <div class="cal-field"><label for="event-date">日期（日本當地）</label><input type="date" id="event-date" required></div>
+        <div class="cal-field"><label for="event-start">開始時間（日本時間）</label><input type="time" id="event-start" required></div>
+        <div class="cal-field"><label for="event-end">結束時間（日本時間）</label><input type="time" id="event-end" required></div>
+      </div>
+      <div class="cal-field"><label for="event-location">地點（可留空）</label><input type="text" id="event-location" maxlength="250"></div>
+      <div class="cal-field"><label for="event-note">備註</label><textarea id="event-note" rows="4" maxlength="4000"></textarea></div>
+      <div class="cal-field"><label for="existing-event">既有 Google 行事曆事件（連線後可讀取）</label>
+      <select id="existing-event" disabled><option value="">尚未連接行事曆</option></select>
+      <p class="field-hint">已有訂房、機票、餐廳預約時，先選取既有事件載入，避免新增重複項目。<strong>不會自動配對或改動舊事件。</strong></p>
+      <button type="button" class="secondary-button" id="load-existing" disabled>載入這筆既有事件以修改</button></div>
+      <div class="cal-buttons"><button type="submit" id="calendar-write" disabled>新增到 Google 行事曆</button>
+        <button type="button" id="calendar-prefill" class="secondary-button">預填到 Google 行事曆（不需授權）</button>
+      </div>
+    </form>
+    <p id="operation-status" role="status" aria-live="polite"></p>
+    <p class="field-hint">未選擇既有事件時是「新增」；只有明確載入某筆事件後才會變成「修改」。不能確定的行程時間請先更正再送出。住宿等跨日或全天事件建議在 Google 行事曆原頁修改。</p>
+    <p id="existing-link" class="field-hint"></p>
+  </section>
+  <footer class="end-note">— 先確認行程，再決定寫入日曆；每次只處理一筆 —</footer>
+</main>
+<script defer src="https://accounts.google.com/gsi/client"></script>
+<script src="./calendar.js?v=1"></script>
+</body></html>

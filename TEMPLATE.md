@@ -68,3 +68,20 @@ node --test tests/route-logic.test.cjs tests/site-integration.test.cjs tests/tem
 ```
 
 既有網站的原版版面與功能不由新模板重寫。範本沒有串接即時車次、地圖開放 API、雲端同步或自動訂房；交通仍需要旅人核對官方資料。外部圖片與字型可能需要網路。
+
+## 每日照片背景
+
+新版共用模板在每一天的標題區，用當天第一張照片作為 **低透明度背景（約 17%）**。這是旅遊手帳風格的淡色圖片，不是覆蓋整個行程的背景，所以備註仍能清楚閱讀。當天沒有照片則保留原紙色。想指定其他照片，可在該天資料新增 `"background": "./assets/背景檔.jpg"`；填 `"background": "none"` 可停用。
+
+## Google 行事曆：新增與修改
+
+入口：`/template/calendar.html?trip=fukuoka-2026`，也可以從旅行書庫或新版模板的每個行程點開啟。原本福岡主站工具列也放了行事曆入口。
+
+- **免授權**：填好事件標題、日期、開始、結束時間後，可按「預填到 Google 行事曆」；要在 Google 畫面親自確認並儲存，網站不會假裝已同步。
+- **網站內新增／修改**：需要你自己的 Google Cloud OAuth **Web client ID**。啟用 Google Calendar API、設定 OAuth 同意畫面與測試使用者，Authorized JavaScript origin 設為 `https://zhanbin8223-crypto.github.io`。用戶端 ID 可以填到網站（儲存於自己瀏覽器），**不要提供密碼、Client Secret**。詳細見 [Google 官方 JavaScript 快速入門](https://developers.google.com/workspace/calendar/api/quickstart/js)。
+- OAuth 授權範圍是 `calendar.events`。存取權杖僅在目前瀏覽器頁面的記憶體中，沒有寫入 GitHub 或 localStorage。
+- 連接後會讀取本趟旅遊期間的既有事件；選中並載入某筆既有事件才允許修改，避免重複建立。按新增、修改前都會再詢問確認。全天、跨日、重複或有其他受邀者的特殊事件，會要求改在 Google 日曆直接處理。
+- 事件日期／時間皆以 **Asia/Tokyo 日本當地時間** 編輯；從台灣出發的航班時間不會自動套成日本時間，以免錯排。沒有精確時間的景點需自行先補完。
+- 若你只在 ChatGPT 連接了 Google Calendar，**這不代表公開 GitHub Pages 網站自動取得同一份 Google 授權**；網頁仍要用你自己的 OAuth 用戶端 ID 取得同意後才能直接寫入。
+- 已在 Google Calendar 中的機票、飯店與餐廳訂位不會自動複製或修改。此功能沒有雙向背景同步，不會在你不在網頁時自動改動事件。
+

@@ -28,6 +28,7 @@ test('paper-style data reader renders every day and active Fukuoka stop',()=>{
     assert.equal(d.querySelectorAll('.chapter').length,7);
     assert.equal(d.querySelectorAll('.reminder').length,10);
     assert.equal(d.querySelectorAll('.gallery figure').length,10);
+    assert.equal(d.querySelectorAll('.chapter-head.has-photo .chapter-backdrop').length,6); // image-backed title; Day 7 has no image
     assert.equal(d.querySelectorAll('.stop').length,52); // The unselected Ikura alternative is hidden.
     assert.equal(d.querySelectorAll('.transit').length,52);
     assert.equal(d.querySelector('h1').textContent,'福岡・別府 7 日');

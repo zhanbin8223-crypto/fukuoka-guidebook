@@ -10,7 +10,11 @@ const get=p=>fs.readFileSync(path.join(root,p),'utf8');
 const parseTrip=p=>{const context={window:{}};vm.runInNewContext(get(p),context);return context.window.TRIP_DATA;};
 
 test('Fukuoka is a fully independent snapshot of the root guidebook',()=>{
-  for(const file of ['index.html','guidebook.css','guidebook.js','transit-data.js','sw.js']) {
+  const live=get('index.html');
+  const entry='\n  <a class="print-action" href="./template/calendar.html?trip=fukuoka-2026">Google 行事曆・新增／修改 ↗</a>';
+  assert.ok(live.includes(entry),'main site calendar shortcut missing');
+  assert.equal(live.replace(entry,''),get('trips/fukuoka-2026/index.html'),'Fukuoka archive changed');
+  for(const file of ['guidebook.css','guidebook.js','transit-data.js','sw.js']) {
     assert.equal(get(file),get('trips/fukuoka-2026/'+file),'archived snapshot differs: '+file);
   }
   for(let i=1;i<=10;i++) {

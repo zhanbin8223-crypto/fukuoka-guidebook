@@ -150,9 +150,11 @@
         write();drawReminders();drawDays();if(notice)notice.textContent='已匯入本趟旅程紀錄。';
       }catch(err){if(notice)notice.textContent='匯入失敗：'+err.message;}finally{file.value='';}
     });
+    const calendar=A('Google 行事曆・新增與修改 ↗', '../../template/calendar.html?trip='+encodeURIComponent(data.id));
+    calendar.className='tool-button';
     const printBtn=E('button','tool-button','列印手冊');
     printBtn.type='button';printBtn.addEventListener('click',()=>window.print());
-    sec.append(exportBtn,importBtn,file,printBtn);root.append(sec);
+    sec.append(exportBtn,importBtn,file,calendar,printBtn);root.append(sec);
     if(notice){notice.className='storage-note';notice.textContent='勾選與備註只保存在這部裝置；換手機請使用匯出／匯入。';root.append(notice);}
   }
   let daysHost;
@@ -246,7 +248,11 @@
       const route=routeTo(stop,active[j+1],day);const details=transitDetails(route);if(details)right.append(details);
       const memo=E('input','memo');memo.type='text';memo.placeholder='自己的備註／實際花費';memo.value=typeof state.notes[stop.id]==='string'?state.notes[stop.id]:'';
       memo.addEventListener('input',()=>{state.notes[stop.id]=memo.value;write();});
-      right.append(memo);item.append(left,right);list.append(item);
+      right.append(memo);
+      const eventLink=A('這一站：加入／修改 Google 行事曆 ↗',
+        '../../template/calendar.html?trip='+encodeURIComponent(data.id)+'&stop='+encodeURIComponent(stop.id));
+      eventLink.className='calendar-link';right.append(eventLink);
+      item.append(left,right);list.append(item);
     });
     const skipped=(day.stops||[]).filter(s=>s.optional&&state.skipped[s.id]);
     if(skipped.length){

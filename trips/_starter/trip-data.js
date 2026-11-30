@@ -30,6 +30,7 @@ window.TRIP_DATA = {
       "date": "",
       "dateLabel": "［日期／星期］",
       "title": "［第一天的主題］",
+      "background": "",
       "highlights": "［今日亮點／餐廳／需要注意的事情］",
       "hotel": {
         "name": "［飯店名稱］",

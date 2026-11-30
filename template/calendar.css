@@ -1,0 +1,13 @@
+.calendar-page{max-width:800px;margin:0 auto}.calendar-header{padding:58px 0 18px;border-bottom:1px solid var(--rule)}
+.calendar-header h1{font:700 clamp(26px,6vw,40px)/1.4 "Noto Serif TC",serif;margin:8px 0}.cal-settings{padding:10px 0}
+.calendar-page label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:8px 0}
+.calendar-page input:not([type=checkbox]),.calendar-page textarea,.calendar-page select{width:100%;min-height:43px;background:#faf9f5;border:1px solid var(--rule);color:var(--ink);border-radius:2px;padding:7px 10px;font:inherit;font-size:16px}
+.calendar-page textarea{min-height:90px;resize:vertical}.cal-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.cal-buttons button,.secondary-button{padding:9px 15px;background:#5e776c;color:#fff;border:1px solid #5e776c;border-radius:2px;font-size:14px;min-height:44px}
+.cal-buttons button:hover{background:#40594e}.cal-buttons button:disabled,.secondary-button:disabled{opacity:.4;cursor:not-allowed}
+.cal-buttons .secondary-button,.calendar-page .secondary-button{background:transparent;color:var(--ink2);border-color:var(--rule)}.cal-buttons .secondary-button:hover,.calendar-page .secondary-button:hover{background:#f0ede5}
+.cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cal-field{margin:15px 0}.field-hint{font-size:13px;color:var(--soft);margin:7px 0 12px}
+.setup-help{border-top:1px solid var(--rule2);padding:12px 0;margin:15px 0}.setup-help summary{cursor:pointer;color:#356c78}.setup-help li{padding:3px 0}
+.setup-help code{word-break:break-all}.setup-help p{font-size:14px}.calendar-page #operation-status{min-height:1.5em;color:#306977;font-size:14px}
+.calendar-page #auth-status{min-height:1.5em}.calendar-page #existing-link a{margin-right:12px}
+@media(max-width:600px){.calendar-header{padding-top:32px}.cal-grid{grid-template-columns:1fr 1fr}.cal-grid>:first-child{grid-column:1/-1}.cal-buttons button{flex:1 1 180px}}
