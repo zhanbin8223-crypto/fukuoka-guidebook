@@ -18,7 +18,8 @@
   const HOTEL_DEFAULTS = {
     nakasu: 'The BREAKFAST HOTEL 福岡中洲 福岡県福岡市博多区中洲3丁目6-19',
     'hakata-tokyu': '東急ステイ博多 福岡県福岡市博多区博多駅南1-11-11',
-    'beppu-sky': 'SKY Tower Sweet 4 大分県別府市浜町13-10'
+    'beppu-sky': 'SKY Tower Sweet 4 大分県別府市浜町13-10',
+    blossom: 'JR九州ホテル ブラッサム福岡 福岡県福岡市博多区博多駅東2-2-4'
   };
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const shortText = (value, max) => typeof value === 'string' ? value.slice(0, max) : '';

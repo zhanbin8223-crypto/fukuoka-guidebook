@@ -1,0 +1,22 @@
+name: Verify Guidebook
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check guidebook.js
+          node --check transit-data.js
+          node --check sw.js
+      - name: Test route logic and homepage integration
+        run: node --test tests/*.test.cjs
