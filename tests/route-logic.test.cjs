@@ -78,7 +78,8 @@ test('verified hotel defaults enable routing while local overrides and unresolve
   assert.match(toTokyu.searchParams.get('destination'), /東急ステイ博多.*博多駅南1-11-11/);
   const toBeppu = new URL(core.mapLink(legs.find(item => item.from === 'd5-s5'), prefs()).href);
   assert.match(toBeppu.searchParams.get('destination'), /SKY Tower Sweet 4.*別府市浜町13-10/);
-  assert.equal(core.mapLink(legs.find(item => item.from === 'd6-s7'), prefs()), null);
+  const blossom = new URL(core.mapLink(legs.find(item => item.from === 'd6-s7'), prefs()).href);
+  assert.match(blossom.searchParams.get('destination'), /ブラッサム福岡.*博多駅東2-2-4/);
   const settings = core.cleanPrefs({ hotels: { nakasu: '確認信上的日文地址' } });
   const url = new URL(core.mapLink(leg, settings).href);
   assert.equal(url.searchParams.get('origin'), '福岡空港 国際線旅客ターミナル');
