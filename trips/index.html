@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f4ed">
+<title>我的旅行書庫</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+<style>
+:root{--paper:#f5f4ed;--ink:#2d2b28;--soft:#837f77;--rust:#bd6947;--line:#d1cfc5}*{box-sizing:border-box}
+body{max-width:780px;margin:0 auto;padding:32px 24px 72px;background:var(--paper);font:16px/1.8 "Noto Sans TC",sans-serif;color:var(--ink)}
+header{padding:48px 0 32px;border-bottom:1px solid var(--line)}.small{font-size:12px;letter-spacing:.13em;color:var(--rust);font-weight:700}
+h1{font:700 clamp(34px,7vw,52px)/1.35 "Noto Serif TC",serif;margin:10px 0}.intro{color:var(--soft)}
+h2{font:700 24px "Noto Serif TC",serif;margin:38px 0 5px}.trip{padding:20px 0;border-bottom:1px solid var(--line)}
+.trip h3{font:700 22px/1.5 "Noto Serif TC",serif;margin:0 0 3px}.trip p{margin:4px 0;color:#66625b}
+a{color:#8a4a38;text-underline-offset:.25em}a:hover{color:#5f3529}.secondary{color:#656157;font-size:13px}
+nav{display:flex;gap:20px;margin:22px 0 0;flex-wrap:wrap}footer{margin-top:55px;border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:12px}
+</style></head><body><header>
+<div class="small">TRAVEL JOURNAL · LIBRARY</div><h1>我的旅行書庫</h1>
+<p class="intro">每趟旅行各自收藏，樣式延續原本的紙本旅行手冊。<br>福岡原版不覆蓋；下次換城市，只換資料與照片。</p>
+<nav><a href="../">返回福岡原始網站</a><a href="./_starter/">查看空白模板</a><a href="../TEMPLATE.md">模板使用說明</a></nav>
+</header><section aria-label="已保存的旅程"><h2>已收藏的旅程</h2><div id="shelf"><p class="secondary">讀取旅行清單中……</p></div></section>
+<footer>照片、行程與打卡紀錄互不覆蓋。尚未使用帳號或雲端同步。</footer>
+<script>
+(async function(){
+const parent=document.getElementById('shelf');
+try{
+const response=await fetch('./catalog.json',{cache:'no-cache'});
+if(!response.ok) throw Error('讀取失敗');
+const trips=await response.json();
+parent.replaceChildren();
+for(const trip of trips){
+const item=document.createElement('article');item.className='trip';
+const h=document.createElement('h3');const a=document.createElement('a');a.textContent=trip.title||'未命名旅程';a.href=trip.url||'#';h.append(a);
+const date=document.createElement('p');date.className='secondary';date.textContent=trip.date||'';
+const desc=document.createElement('p');desc.textContent=trip.description||'';
+item.append(h,date,desc);
+if(trip.preview){const p=document.createElement('p');const b=document.createElement('a');b.href=trip.preview;b.textContent='查看資料版模板預覽 ↗';p.append(b);item.append(p);}
+parent.append(item);
+}
+if(!trips.length)parent.textContent='目前尚未收藏旅程。';
+}catch(e){parent.textContent='無法載入旅行清單，請重新整理後再試。';}
+})();
+</script></body></html>

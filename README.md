@@ -44,3 +44,12 @@ node --test tests/route-logic.test.cjs
 ```
 
 原有`fukuoka-guidebook-v1`瀏覽器保存資料繼續沿用，53個站點ID維持不變。路線示意圖非地理精確路線，實際道路與班次請展開交通說明查詢。
+
+
+## 新增：旅行書庫與可重用的手帳模板
+
+- [我的旅行書庫](./trips/)：每趟旅程獨立保存
+- [福岡 2026 完整存檔](./trips/fukuoka-2026/)：原版網址及畫面保留
+- [福岡資料版預覽](./trips/fukuoka-2026/template-view.html)：用共用資料格式重現 7 天行程
+- [空白新旅程範本](./trips/_starter/)：只填行程、照片、交通資訊
+- [新增旅程與資料格式說明](./TEMPLATE.md)：不需要重新做樣式
