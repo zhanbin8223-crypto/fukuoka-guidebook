@@ -28,15 +28,15 @@ test('booking checkbox moves pending to completed, fades and persists after relo
     const document = app.window.document;
     const list = document.querySelector('.book-list');
     assert.equal(list.children.length, 10);
-    assert.equal(list.children[0].dataset.reservation, 'daidai');
-    assert.equal(list.children[9].dataset.reservation, 'rakutenchi');
+    assert.equal(list.children[0].dataset.reservation, 'flights');
+    assert.equal(list.children[9].dataset.reservation, 'teamlab');
     const orange = document.querySelector('[data-reservation="daidai"]');
     const checkbox = orange.querySelector('.reservation-check');
     assert.equal(checkbox.checked, false);
     checkbox.click();
     assert.equal(checkbox.checked, true);
     assert.equal(orange.classList.contains('is-complete'), true);
-    assert.equal(list.children[0].dataset.reservation, 'yoshizuka');
+    assert.equal(list.children[0].dataset.reservation, 'flights');
     const prefs = app.window.localStorage.getItem(PREFS);
     assert.equal(JSON.parse(prefs).reservations.daidai, true);
     const reload = boot(prefs);
@@ -44,21 +44,21 @@ test('booking checkbox moves pending to completed, fades and persists after relo
       const updated = reload.window.document.querySelector('[data-reservation="daidai"]');
       assert.equal(updated.querySelector('.reservation-check').checked, true);
       assert.equal(updated.classList.contains('is-complete'), true);
-      assert.equal(reload.window.document.querySelector('.book-list').children[0].dataset.reservation, 'yoshizuka');
+      assert.equal(reload.window.document.querySelector('.book-list').children[0].dataset.reservation, 'flights');
       updated.querySelector('.reservation-check').click();
       assert.equal(updated.querySelector('.reservation-check').checked, false);
-      assert.equal(reload.window.document.querySelector('.book-list').children[0].dataset.reservation, 'daidai');
+      assert.equal(reload.window.document.querySelector('.book-list').children[0].dataset.reservation, 'flights');
     } finally { reload.window.close(); }
   } finally { app.window.close(); }
 });
 
-test('all 53 travel legs render, skippable stops reroute, dinner alternative switches', () => {
+test('all 52 travel legs render, skippable stops reroute, dinner alternative switches', () => {
   const app = boot();
   try {
     const doc = app.window.document;
-    assert.equal(doc.querySelectorAll('.stop-row').length, 53);
-    // The unselected Ikura alternative is intentionally inactive, so 52 legs are shown.
-    assert.equal(doc.querySelectorAll('.leg-details').length, 52);
+    assert.equal(doc.querySelectorAll('.stop-row').length, 52);
+    // The unselected Ikura alternative is intentionally inactive, so 51 legs are shown.
+    assert.equal(doc.querySelectorAll('.leg-details').length, 51);
     assert.equal(doc.querySelector('[data-stop-id="d6-s9"] .leg-details'), null);
     assert.equal(doc.querySelectorAll('.reservation-check').length, 10);
     for(const stop of ['d6-s5', 'd6-s6']) doc.querySelector('[data-stop-id="'+stop+'"] .skip-button').click();
@@ -79,7 +79,7 @@ test('hotel addresses and notes can be stored without overwriting other saved st
   try {
     const doc=app.window.document;
     const blossom=doc.querySelector('.hotel-address[data-hotel="blossom"]');
-    assert.match(blossom.value,/博多駅東2-2-4/);
+    assert.match(blossom.value,/博多駅 筑紫口/);
     const memo=doc.querySelector('[data-stop-id="d3-s1"] .stop-memo');
     memo.value='請提早到天神轉西鐵';
     memo.dispatchEvent(new app.window.Event('input',{bubbles:true}));

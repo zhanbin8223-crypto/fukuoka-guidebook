@@ -4,22 +4,22 @@
   const STATE_KEY = 'fukuoka-guidebook-v1';
   const PREFS_KEY = 'fukuoka-guidebook-preferences-v2';
   const RESERVATION_DEFAULTS = {
-    flights: true, hotels: true, rakutenchi: true, daidai: false, yoshizuka: false,
+    flights: false, hotels: false, rakutenchi: false, daidai: false, yoshizuka: false,
     ikura: false, sushiei: false, gyotosakana: false, sonic: false, teamlab: false
   };
   const HOTEL_KEYS = ['nakasu', 'hakata-tokyu', 'beppu-sky', 'blossom'];
   const HOTEL_NAMES = {
-    'BREAKFAST HOTEL 中洲': 'nakasu',
-    '東急博多': 'hakata-tokyu',
-    'SKY Tower Beppu': 'beppu-sky',
-    'JR Blossom 福岡': 'blossom'
+    '中洲住宿區': 'nakasu',
+    '博多站周邊': 'hakata-tokyu',
+    '別府住宿區': 'beppu-sky',
+    '博多站周邊住宿': 'blossom'
   };
-  // The user's three shared hotel links were matched to these official addresses on 2026-11-29.
+  // Public map defaults use nearby stations; specific lodging locations can be entered locally.
   const HOTEL_DEFAULTS = {
-    nakasu: 'The BREAKFAST HOTEL 福岡中洲 福岡県福岡市博多区中洲3丁目6-19',
-    'hakata-tokyu': '東急ステイ博多 福岡県福岡市博多区博多駅南1-11-11',
-    'beppu-sky': 'SKY Tower Sweet 4 大分県別府市浜町13-10',
-    blossom: 'JR九州ホテル ブラッサム福岡 福岡県福岡市博多区博多駅東2-2-4'
+    nakasu: '中洲川端駅 福岡',
+    'hakata-tokyu': 'JR博多駅 福岡',
+    'beppu-sky': '別府駅 大分',
+    blossom: '博多駅 筑紫口'
   };
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const shortText = (value, max) => typeof value === 'string' ? value.slice(0, max) : '';
@@ -140,8 +140,7 @@
     }
     const origin = place(leg.origin);
     const destination = place(leg.destination);
-    // This leg includes an intermediate return to the old hotel to collect bags.
-    if (unresolved || leg.from === 'd4-s1' || (!leg.mapReady && !hotelCount)) return null;
+    if (unresolved || (!leg.mapReady && !hotelCount)) return null;
     if (!origin || !destination || origin === destination) return null;
     const mode = leg.kind === 'walk' ? 'walking' : leg.kind === 'taxi' ? 'driving' : 'transit';
     const query = new URLSearchParams({ api: '1', origin, destination, travelmode: mode });
@@ -315,12 +314,12 @@
         } else if (leg.from === 'd4-s1') {
           const transfer = element('div', 'leg-links');
           const parts = [
-            { from: 'hotel-bag-1', kind: 'walk', origin: leg.origin, destination: 'BREAKFAST HOTEL 中洲', mapReady: true },
-            { from: 'hotel-bag-2', kind: 'subway', origin: 'BREAKFAST HOTEL 中洲', destination: '東急博多', mapReady: true }
+            { from: 'hotel-bag-1', kind: 'walk', origin: leg.origin, destination: '中洲住宿區', mapReady: true },
+            { from: 'hotel-bag-2', kind: 'subway', origin: '中洲住宿區', destination: '博多站周邊', mapReady: true }
           ];
           parts.forEach((part, i) => {
             const link = mapLink(part, prefs);
-            if (link) transfer.append(externalLink(i ? '再前往東急 STAY 博多' : '先回中洲飯店取行李', link.href));
+            if (link) transfer.append(externalLink(i ? '再前往博多站周邊' : '先回中洲飯店取行李', link.href));
           });
           details.append(transfer);
         } else if (leg.kind !== 'end' && (HOTEL_NAMES[leg.origin] || HOTEL_NAMES[leg.destination])) {

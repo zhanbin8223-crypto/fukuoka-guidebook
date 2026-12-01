@@ -27,13 +27,13 @@ test('paper-style data reader renders every day and active Fukuoka stop',()=>{
     const d=dom.window.document;
     assert.equal(d.querySelectorAll('.chapter').length,7);
     assert.equal(d.querySelectorAll('.reminder').length,10);
-    assert.equal(d.querySelectorAll('.gallery figure').length,10);
+    assert.equal(d.querySelectorAll('.gallery figure').length,9);
     assert.equal(d.querySelectorAll('.chapter-head.has-photo .chapter-backdrop').length,6); // image-backed title; Day 7 has no image
-    assert.equal(d.querySelectorAll('.stop').length,52); // The unselected Ikura alternative is hidden.
-    assert.equal(d.querySelectorAll('.transit').length,52);
+    assert.equal(d.querySelectorAll('.stop').length,51); // The unselected Ikura alternative is hidden.
+    assert.equal(d.querySelectorAll('.transit').length,51);
     assert.equal(d.querySelector('h1').textContent,'福岡・別府 7 日');
-    assert.equal(d.querySelectorAll('.stop-right .stop-detail').length,52);
-    assert.ok(d.querySelectorAll('.reminder.is-complete').length>=3);
+    assert.equal(d.querySelectorAll('.stop-right .stop-detail').length,51);
+    assert.equal(d.querySelectorAll('.reminder.is-complete').length,0);
   }finally{dom.window.close();}
 });
 
@@ -42,19 +42,19 @@ test('new trip checkboxes move reminders to the bottom, fade and persist',()=>{
   try{
     const d=dom.window.document;
     const root=d.querySelector('.reminder-list');
-    const first=root.firstElementChild;
-    assert.match(first.textContent,/橙/);
+    const first=Array.from(root.children).find(node=>node.textContent.includes('博多魚がし'));
+    assert.match(first.textContent,/博多魚がし/);
     first.querySelector('input').click();
-    assert.match(root.firstElementChild.textContent,/吉塚/);
-    const moved=Array.from(root.querySelectorAll('.reminder')).find(node=>node.textContent.includes('橙 12/8'));
+    assert.match(root.firstElementChild.textContent,/航班/);
+    const moved=Array.from(root.querySelectorAll('.reminder')).find(node=>node.textContent.includes('博多魚がし'));
     assert.ok(moved,'Completed reminder remains in the list');
     assert.equal(moved.classList.contains('is-complete'),true);
     assert.equal(moved.querySelector('input').checked,true);
     const persisted=dom.window.localStorage.getItem('travel-journal:fukuoka-2026:v1');
     const reload=boot(persisted);
     try{
-      assert.ok(reload.window.document.querySelectorAll('.reminder.is-complete').length>=4);
-      assert.match(reload.window.document.querySelector('.reminder-list').firstElementChild.textContent,/吉塚/);
+      assert.equal(reload.window.document.querySelectorAll('.reminder.is-complete').length,1);
+      assert.match(reload.window.document.querySelector('.reminder-list').firstElementChild.textContent,/航班/);
     }finally{reload.window.close();}
   }finally{dom.window.close();}
 });
@@ -67,7 +67,7 @@ test('change the dinner choice and skip an optional stop without affecting anoth
     assert.equal(chooser.value,'primary');
     chooser.value='alternate';
     chooser.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
-    assert.equal(d.querySelectorAll('.stop').length,52);
+    assert.equal(d.querySelectorAll('.stop').length,51);
     assert.ok(d.querySelector('.stop[data-stop-id="d6-s9"]'));
     assert.equal(d.querySelector('.stop[data-stop-id="d6-s11"]'),null);
     const skip=d.querySelector('.stop[data-stop-id="d6-s5"] .skip');

@@ -35,14 +35,14 @@ test('every day has a real two-column table with a transport host', () => {
     assert.doesNotMatch(t, /<th[^>]*>分類<\/th>/);
   });
   const stops = [...index.matchAll(/data-stop-id="(d\d-s\d+)"/g)].map(m => m[1]);
-  assert.equal(stops.length, 53);
-  assert.equal(new Set(stops).size, 53);
-  assert.equal((index.match(/class="stop-notes"/g)||[]).length,53);
-  assert.equal((index.match(/class="stop-memo"/g)||[]).length,53);
-  assert.equal((index.match(/class="leg-host"/g)||[]).length,53);
+  assert.equal(stops.length, 52);
+  assert.equal(new Set(stops).size, 52);
+  assert.equal((index.match(/class="stop-notes"/g)||[]).length,52);
+  assert.equal((index.match(/class="stop-memo"/g)||[]).length,52);
+  assert.equal((index.match(/class="leg-host"/g)||[]).length,52);
   const context={window:{}};vm.runInNewContext(dataCode,context);
   const legs=context.window.FUKUOKA_TRANSIT.legs;
-  assert.equal(legs.length,53);
+  assert.equal(legs.length,52);
   for(const leg of legs) assert.ok(stops.includes(leg.from), 'missing stop for '+leg.from);
 });
 
@@ -55,10 +55,22 @@ test('hotel navigation, dinner alternative, storage tools and saved IDs remain w
   }
   assert.equal((index.match(/class="hotel-address"/g)||[]).length,6);
   assert.match(index,/class="luggage-note"/);
-  for(const place of ['The BREAKFAST HOTEL 福岡中洲','東急ステイ博多','SKY Tower Sweet 4','JR九州ホテル ブラッサム福岡']) {
+  for(const place of ['中洲住宿區','博多站周邊','別府住宿區']) {
     assert.ok(index.includes(place), 'missing hotel '+place);
   }
   for(const id of ['d1-s4','d2-s8','d3-s11','d4-s7','d4-s8','d6-s5','d6-s6']) {
     assert.match(index,new RegExp('data-stop-id="'+id+'"[^>]+data-optional="true"'));
   }
+});
+test('public itinerary separates options from private booking state', () => {
+  const trip=fs.readFileSync(path.join(root,'trips/fukuoka-2026/trip-data.js'),'utf8');
+  for(const page of [index,trip]){
+    assert.match(page,/新三浦/);
+    assert.match(page,/唐戶市場/);
+    assert.match(page,/皿倉山/);
+    assert.match(page,/博多魚がし/);
+    assert.doesNotMatch(page,/吉塚|水炊き ?橙|已訂|未訂|預訂編號|訂位狀態|CI128|CI111/);
+  }
+  assert.doesNotMatch(index,/data-stop-id="d2-s5"/);
+  assert.match(index,/data-stop-id="d2-s4" data-optional="true"/);
 });

@@ -24,7 +24,7 @@ test('calendar form loads a selected trip stop and does not silently modify anyt
   const d=dom.window.document;
   assert.equal(d.querySelector('#trip-stop').value,'d4-s3');
   assert.equal(d.querySelector('#event-date').value,'2026-12-11');
-  assert.match(d.querySelector('#event-title').value,/宗像大社/);
+  assert.match(d.querySelector('#event-title').value,/唐戶市場/);
   assert.equal(d.querySelector('#calendar-write').disabled,true);
   assert.match(d.querySelector('#auth-status').textContent,/尚未連接/);
   d.querySelector('#trip-stop').value='d1-s1';
@@ -37,13 +37,15 @@ test('web fallback opens a prefilled event only after explicit click, without sa
  const dom=boot();
  try{
   const d=dom.window.document;
+  d.querySelector('#event-start').value='13:20';
+  d.querySelector('#event-end').value='14:20';
   let opened='';
   dom.window.open=(u)=>{opened=u;};
   d.querySelector('#calendar-prefill').click();
   assert.match(opened,/calendar\.google\.com/);
   const url=new URL(opened);
   assert.equal(url.searchParams.get('ctz'),'Asia/Tokyo');
-  assert.match(url.searchParams.get('text'),/宗像大社/);
+  assert.match(url.searchParams.get('text'),/唐戶市場/);
   assert.match(url.searchParams.get('dates'),/^20261211T132000\/20261211T142000$/);
   assert.equal(dom.window.localStorage.getItem('travel-journal:calendar-links:fukuoka-2026'),null);
  }finally{dom.window.close();}
@@ -84,12 +86,14 @@ test('Google OAuth integration lists events, then creates and updates only on co
   assert.equal(d.querySelector('#calendar-write').disabled,false);
   assert.ok(d.querySelector('#existing-event option[value="linked-event-9"]'));
   assert.equal(calls.filter(c=>c.method!=='GET').length,0);
-  d.querySelector('#event-title').value='宗像大社 新行程';
+  d.querySelector('#event-title').value='唐戶市場 新行程';
+  d.querySelector('#event-start').value='13:20';
+  d.querySelector('#event-end').value='14:20';
   d.querySelector('#calendar-form').dispatchEvent(new w.Event('submit',{cancelable:true}));
   await flush();await flush();
   const post=calls.find(c=>c.method==='POST');
   assert.ok(post,'a new event is created only when submitting');
-  assert.equal(post.body.summary,'宗像大社 新行程');
+  assert.equal(post.body.summary,'唐戶市場 新行程');
   assert.equal(post.body.start.timeZone,'Asia/Tokyo');
   assert.equal(post.body.extendedProperties.private.stopId,'d4-s3');
   const linkState=JSON.parse(w.localStorage.getItem('travel-journal:calendar-links:fukuoka-2026'));

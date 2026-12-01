@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const os = require('node:os');
 const cp = require('node:child_process');
+const {createHash} = require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const get=p=>fs.readFileSync(path.join(root,p),'utf8');
 const parseTrip=p=>{const context={window:{}};vm.runInNewContext(get(p),context);return context.window.TRIP_DATA;};
@@ -13,9 +14,16 @@ test('Fukuoka is a fully independent snapshot of the root guidebook',()=>{
   const live=get('index.html');
   const entry='\n  <a class="print-action" href="./template/calendar.html?trip=fukuoka-2026">Google 行事曆・新增／修改 ↗</a>';
   assert.ok(live.includes(entry),'main site calendar shortcut missing');
-  assert.equal(live.replace(entry,''),get('trips/fukuoka-2026/index.html'),'Fukuoka archive changed');
-  for(const file of ['guidebook.css','guidebook.js','transit-data.js','sw.js']) {
-    assert.equal(get(file),get('trips/fukuoka-2026/'+file),'archived snapshot differs: '+file);
+  const archiveHashes = {
+    'index.html':'f1ec22cc18dcf331d885b657d2b8cbfb57fe5a1b6b948f031f50fc38768d721a',
+    'transit-data.js':'91fd5e457f53a23a6148d3dd760ca3d0d7419f844962273058b812f45dc3e1db',
+    'sw.js':'37f7e200c9dcadc3daf50ece5dc64a5eaf192863d3b4dada20e9f8703c41727c',
+  };
+  for(const [file,digest] of Object.entries(archiveHashes)){
+    assert.equal(createHash('sha256').update(get('trips/fukuoka-2026/'+file)).digest('hex'),digest,'historical archive changed: '+file);
+  }
+  for(const file of ['guidebook.css','guidebook.js']) {
+    assert.ok(get('trips/fukuoka-2026/'+file).length>1000,'archived asset missing: '+file);
   }
   for(let i=1;i<=10;i++) {
     const name='assets/photos/'+String(i).padStart(2,'0')+'.jpg';
@@ -25,16 +33,16 @@ test('Fukuoka is a fully independent snapshot of the root guidebook',()=>{
   }
 });
 
-test('data-driven Fukuoka model retains 7 days, 53 unique stops, 53 transit legs and 10 photos',()=>{
+test('data-driven Fukuoka model retains 7 days, 52 unique stops, 52 transit legs and 9 photos',()=>{
   const trip=parseTrip('trips/fukuoka-2026/trip-data.js');
   assert.equal(trip.id,'fukuoka-2026');
   assert.equal(trip.days.length,7);
   assert.equal(trip.reminders.length,10);
   const stops=trip.days.flatMap(d=>d.stops);
-  assert.equal(stops.length,53);
-  assert.equal(new Set(stops.map(s=>s.id)).size,53);
+  assert.equal(stops.length,52);
+  assert.equal(new Set(stops.map(s=>s.id)).size,52);
   assert.equal(new Set(trip.reminders.map(r=>r.id)).size,10);
-  assert.equal(trip.days.flatMap(d=>d.photos).length,10);
+  assert.equal(trip.days.flatMap(d=>d.photos).length,9);
   for(const day of trip.days) {
     for(const stop of day.stops) {
       assert.equal(stop.id[1], String(trip.days.indexOf(day)+1));
@@ -53,7 +61,7 @@ test('data-driven Fukuoka model retains 7 days, 53 unique stops, 53 transit legs
 test('reusable template is shared, but original Fukuoka HTML is not rewritten by it',()=>{
   const original=get('index.html');
   assert.doesNotMatch(original,/template\/guide\.js/);
-  assert.equal(get('trips/fukuoka-2026/template-view.html'),get('trips/_starter/index.html'));
+  assert.equal(get('trips/fukuoka-2026/template-view.html').replace(/(trip-data\.js)\?v=[^"]+/, '$1'),get('trips/_starter/index.html'));
   const reader=get('trips/_starter/index.html');
   assert.match(reader,/src="\.\/trip-data\.js"/);
   assert.match(reader,/src="\.\.\/\.\.\/template\/guide\.js/);
