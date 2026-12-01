@@ -103,9 +103,9 @@ test('Japan midnight determines the trip day, regardless of device timezone', ()
   assert.equal(core.japanDate(new Date('2026-12-07T15:00:00Z')), '2026-12-08');
 });
 
-test('all 52 IDs are unique and every normal route stays within its day', () => {
-  assert.equal(legs.length, 52);
-  assert.equal(new Set(legs.map(leg => leg.from)).size, 52);
+test('all 54 IDs are unique and every normal route stays within its day', () => {
+  assert.equal(legs.length, 54);
+  assert.equal(new Set(legs.map(leg => leg.from)).size, 54);
   legs.forEach(leg => { if (leg.to) assert.equal(leg.from.slice(0, 2), leg.to.slice(0, 2)); });
   const beppu = legs.find(leg => leg.from === 'd6-s2');
   const url = new URL(core.mapLink(beppu, prefs()).href);

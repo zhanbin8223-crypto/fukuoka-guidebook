@@ -192,29 +192,50 @@ window.FUKUOKA_TRANSIT = {
       "from": "d2-s4"
     },
     {
-      "to": "d2-s7",
-      "kind": "walk",
-      "title": "🏯福岡城跡・舞鶴公園",
-      "origin": "福岡城跡 舞鶴公園 福岡市中央区",
-      "destination": "福岡城跡 舞鶴公園 福岡市中央区",
-      "summary": "在福岡城跡內步行前往光ノ祭入口，依票券與現場指示入場。",
+      "to": "d2-s10",
+      "kind": "subway",
+      "title": "福岡城跡 舞鶴公園 → 黒毛和牛 博多牛まぶし 武蔵 天神店",
+      "origin": "福岡城跡 舞鶴公園",
+      "destination": "黒毛和牛 博多牛まぶし 武蔵 天神店",
+      "summary": "步行至赤坂或大濠公園站，依出發位置搭空港線到天神，再步行至天神南。",
       "steps": [
-        "白天城跡散步後，依門票或官方現場指示走到光ノ祭入口，不需另搭車。",
-        "12/9一般成人平日網購票為¥2,300，現場購買為¥2,500；購票後保留電子票。"
+        "步行至赤坂或大濠公園站，依出發位置搭空港線到天神，再步行至天神南。"
       ],
-      "warnings": [
-        "12/9平日不需事前指定入場時段，但仍須持有效票券；前售票售完時，現場不再販售當日票。",
-        "到福岡城跡後，依票券與現場指示尋找驗票入口。"
-      ],
+      "warnings": [],
       "sources": [
         {
-          "label": "福岡縣觀光：teamLab光ノ祭2026–2027",
-          "url": "https://www.crossroadfukuoka.jp/event/17386"
+          "label": "武蔵官網",
+          "url": "https://tenjintanyamusashi.owst.jp/"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E6%AF%9B%E5%92%8C%E7%89%9B%20%E5%8D%9A%E5%A4%9A%E7%89%9B%E3%81%BE%E3%81%B6%E3%81%97%20%E6%AD%A6%E8%94%B5%20%E5%A4%A9%E7%A5%9E%E5%BA%97"
         }
       ],
       "uncertainty": "",
       "mapReady": true,
       "from": "d2-s6"
+    },
+    {
+      "to": "d2-s7",
+      "kind": "subway",
+      "title": "黒毛和牛 博多牛まぶし 武蔵 天神店 → teamLab 福岡城跡 舞鶴公園",
+      "origin": "黒毛和牛 博多牛まぶし 武蔵 天神店",
+      "destination": "teamLab 福岡城跡 舞鶴公園",
+      "summary": "步行至天神站搭空港線到大濠公園站，再依官方入口指引前往。",
+      "steps": [
+        "步行至天神站搭空港線到大濠公園站，再依官方入口指引前往。"
+      ],
+      "warnings": [],
+      "sources": [
+        {
+          "label": "活動資訊",
+          "url": "https://www.crossroadfukuoka.jp/event/17386"
+        }
+      ],
+      "uncertainty": "",
+      "mapReady": true,
+      "from": "d2-s10"
     },
     {
       "to": "d2-s8",
@@ -542,16 +563,25 @@ window.FUKUOKA_TRANSIT = {
     },
     {
       "to": "d4-s2",
-      "kind": "subway",
-      "title": "中洲川端駅 → JR博多駅 博多 コインロッカー",
-      "origin": "中洲川端駅",
+      "kind": "mixed",
+      "title": "魚ト肴 いとおかし 春吉３丁目25-27 → JR博多駅 博多 コインロッカー",
+      "origin": "魚ト肴 いとおかし 春吉３丁目25-27",
       "destination": "JR博多駅 博多 コインロッカー",
-      "summary": "空港線到博多，先寄放行李。",
+      "summary": "吃完先回中洲飯店拿行李，再從中洲川端搭空港線往博多寄物；若改吃飯店早餐，退房後直接去博多。",
       "steps": [
-        "往福岡空港方向到博多。"
+        "吃完先回中洲飯店拿行李，再從中洲川端搭空港線往博多寄物；若改吃飯店早餐，退房後直接去博多。"
       ],
       "warnings": [],
-      "sources": [],
+      "sources": [
+        {
+          "label": "魚ト肴官網",
+          "url": "https://itookashi.co.jp/itookashi/"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E3%83%88%E8%82%B4%20%E3%81%84%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%97%20%E6%98%A5%E5%90%89%EF%BC%93%E4%B8%81%E7%9B%AE25-27"
+        }
+      ],
       "uncertainty": "",
       "mapReady": true,
       "from": "d4-s1"
@@ -684,34 +714,41 @@ window.FUKUOKA_TRANSIT = {
       "from": "d4-s8"
     },
     {
-      "to": "d5-s2",
-      "kind": "subway",
-      "title": "博多站周邊 → 福岡市中央卸売市場鮮魚市場 福岡市中央区長浜3丁目",
-      "origin": "博多站周邊",
-      "destination": "福岡市中央卸売市場鮮魚市場 福岡市中央区長浜3丁目",
-      "summary": "由博多站周邊步行至博多站，搭空港線到赤坂，再步行到市場活動入口。",
+      "to": "d5-s7",
+      "kind": "walk",
+      "title": "JR博多駅 博多口 → DACOMECCA 博多駅前4-14-1",
+      "origin": "JR博多駅 博多口",
+      "destination": "DACOMECCA 博多駅前4-14-1",
+      "summary": "從博多口往博多駅前 4 丁目步行。",
       "steps": [
-        "赤坂站下車，往長浜3丁目鮮魚市場步行。",
-        "市民感謝日入場口依當日現場指示。"
+        "從博多口往博多駅前 4 丁目步行。"
       ],
       "warnings": [],
       "sources": [
         {
-          "label": "福岡市地下鐵路線與方向",
-          "url": "https://subway.city.fukuoka.lg.jp/schedule/"
-        },
-        {
-          "label": "福岡市地下鐵：行李櫃",
-          "url": "https://subway.city.fukuoka.lg.jp/las/?lan=ja"
-        },
-        {
-          "label": "福岡縣：長濱鮮魚市場 12/12",
-          "url": "https://www.crossroadfukuoka.jp/event/16126"
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=DACOMECCA%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D4-14-1"
         }
       ],
       "uncertainty": "",
-      "mapReady": false,
+      "mapReady": true,
       "from": "d5-s1"
+    },
+    {
+      "to": "d5-s2",
+      "kind": "subway",
+      "title": "DACOMECCA 博多駅前4-14-1 → 長濱鮮魚市場 福岡市中央区長浜3丁目",
+      "origin": "DACOMECCA 博多駅前4-14-1",
+      "destination": "長濱鮮魚市場 福岡市中央区長浜3丁目",
+      "summary": "回博多站搭空港線到赤坂，再走到市場；沒有餘裕就回博多站等車。",
+      "steps": [
+        "回博多站搭空港線到赤坂，再走到市場；沒有餘裕就回博多站等車。"
+      ],
+      "warnings": [],
+      "sources": [],
+      "uncertainty": "",
+      "mapReady": true,
+      "from": "d5-s7"
     },
     {
       "to": "d5-s3",
@@ -786,33 +823,51 @@ window.FUKUOKA_TRANSIT = {
     {
       "to": "d5-s5",
       "kind": "bus",
-      "title": "鉄輪バスセンター  → 海鮮いづつ 別府市楠町5-5",
+      "title": "鐵輪 → 別府市區晚餐",
       "origin": "鉄輪バスセンター ",
-      "destination": "海鮮いづつ 別府市楠町5-5",
-      "summary": "如選海鮮いづつ，回別府市區楠町。",
+      "destination": "とよ常 本店 別府",
+      "summary": "依營業狀況選とよ常本店或海鮮いづつ。",
       "steps": [
-        "從鐵輪搭巴士回別府市區，再步行前往楠町。"
+        "搭往別府站方向的巴士回市區，依選擇的店家步行。"
       ],
       "warnings": [],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%88%E5%B8%B8%20%E6%9C%AC%E5%BA%97%20%E5%88%A5%E5%BA%9C"
+        },
+        {
+          "label": "海鮮いづつ地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%AE%AE%E3%81%84%E3%81%A5%E3%81%A4%20%E5%88%A5%E5%BA%9C"
+        }
+      ],
       "uncertainty": "",
       "mapReady": true,
       "from": "d5-s4"
     },
     {
       "to": "d5-s6",
-      "kind": "walk",
-      "title": "海鮮いづつ → 別府住宿區",
-      "origin": "海鮮いづつ",
+      "kind": "mixed",
+      "title": "とよ常 本店 別府 → 別府住宿區",
+      "origin": "とよ常 本店 別府",
       "destination": "別府住宿區",
-      "summary": "晚餐後可依目的地步行或搭車。",
+      "summary": "由晚餐店家前往住宿，步行或依當日時間搭車。",
       "steps": [
-        "晚餐後可依目的地步行或搭車。"
+        "由晚餐店家前往住宿，步行或依當日時間搭車。"
       ],
       "warnings": [],
-      "sources": [],
+      "sources": [
+        {
+          "label": "Google Maps",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%88%E5%B8%B8%20%E6%9C%AC%E5%BA%97%20%E5%88%A5%E5%BA%9C"
+        },
+        {
+          "label": "海鮮いづつ地圖",
+          "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%AE%AE%E3%81%84%E3%81%A5%E3%81%A4%20%E5%88%A5%E5%BA%9C"
+        }
+      ],
       "uncertainty": "",
-      "mapReady": false,
+      "mapReady": true,
       "from": "d5-s5"
     },
     {

@@ -52,13 +52,13 @@ test('booking checkbox moves pending to completed, fades and persists after relo
   } finally { app.window.close(); }
 });
 
-test('all 52 travel legs render, skippable stops reroute, dinner alternative switches', () => {
+test('all 54 travel legs render, skippable stops reroute, dinner alternative switches', () => {
   const app = boot();
   try {
     const doc = app.window.document;
-    assert.equal(doc.querySelectorAll('.stop-row').length, 52);
-    // The unselected Ikura alternative is intentionally inactive, so 51 legs are shown.
-    assert.equal(doc.querySelectorAll('.leg-details').length, 51);
+    assert.equal(doc.querySelectorAll('.stop-row').length, 54);
+    // The unselected Ikura alternative is intentionally inactive, so 53 legs are shown.
+    assert.equal(doc.querySelectorAll('.leg-details').length, 53);
     assert.equal(doc.querySelector('[data-stop-id="d6-s9"] .leg-details'), null);
     assert.equal(doc.querySelectorAll('.reservation-check').length, 10);
     for(const stop of ['d6-s5', 'd6-s6']) doc.querySelector('[data-stop-id="'+stop+'"] .skip-button').click();

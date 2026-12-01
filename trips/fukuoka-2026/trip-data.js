@@ -214,10 +214,10 @@ window.TRIP_DATA = {
         },
         {
           "id": "d1-s5",
-          "time": "晚餐候選",
+          "time": "20:00",
           "kind": "food",
           "name": "🍲いろは 博多本店",
-          "note": "中洲地雞水炊鍋。若隔天要吃新三浦，可只選一餐水炊。",
+          "note": "中洲地雞水炊鍋。先吃晚餐，市集看抵達時間和體力再加。隔天新三浦不必再吃一餐水炊。",
           "transit": {
             "to": "d1-s4",
             "kind": "mixed",
@@ -280,7 +280,9 @@ window.TRIP_DATA = {
       "date": "2026-12-09",
       "dateLabel": "12月9日（週三） ",
       "title": "天神散步・福岡城跡・teamLab",
-      "highlights": "飯店早餐慢慢吃，上午自由逛天神。約 13:15 有開且餓了再去新三浦；下午福岡城跡，晚上可去 teamLab。",
+      "highlights": [
+        "飯店早餐慢慢吃，上午自由逛天神。新三浦有開且餓了再去；下午福岡城跡，17:30 武蔵天神店吃和牛，約 19:15 再回城跡看 teamLab。"
+      ],
       "hotel": {
         "name": "The BREAKFAST HOTEL 福岡中洲",
         "address": "福岡市博多区中洲3丁目6-19"
@@ -360,7 +362,7 @@ window.TRIP_DATA = {
           "time": "上午，自由逛",
           "kind": "shop",
           "name": "🛍️Mina 天神＋天神地下街",
-          "note": "吃完早餐再逛，若不餓可直接去福岡城跡。",
+          "note": "吃完早餐再逛。男裝可逛 Dice&Dice 周邊與福岡 PARCO；地下街順手看 PRESS BUTTER SAND 和伊都きんぐ。",
           "transit": {
             "to": "d2-s4",
             "kind": "walk",
@@ -415,24 +417,24 @@ window.TRIP_DATA = {
           "name": "🏯福岡城跡・舞鶴公園",
           "note": "福岡城跡、天守台慢慢逛；和晚上 teamLab 之間留休息時間。",
           "transit": {
-            "to": "d2-s7",
-            "kind": "walk",
-            "title": "🏯福岡城跡・舞鶴公園",
-            "origin": "福岡城跡 舞鶴公園 福岡市中央区",
-            "destination": "福岡城跡 舞鶴公園 福岡市中央区",
-            "summary": "在福岡城跡內步行前往光ノ祭入口，依票券與現場指示入場。",
+            "to": "d2-s10",
+            "kind": "subway",
+            "title": "福岡城跡 舞鶴公園 → 黒毛和牛 博多牛まぶし 武蔵 天神店",
+            "origin": "福岡城跡 舞鶴公園",
+            "destination": "黒毛和牛 博多牛まぶし 武蔵 天神店",
+            "summary": "步行至赤坂或大濠公園站，依出發位置搭空港線到天神，再步行至天神南。",
             "steps": [
-              "白天城跡散步後，依門票或官方現場指示走到光ノ祭入口，不需另搭車。",
-              "12/9一般成人平日網購票為¥2,300，現場購買為¥2,500；購票後保留電子票。"
+              "步行至赤坂或大濠公園站，依出發位置搭空港線到天神，再步行至天神南。"
             ],
-            "warnings": [
-              "12/9平日不需事前指定入場時段，但仍須持有效票券；前售票售完時，現場不再販售當日票。",
-              "到福岡城跡後，依票券與現場指示尋找驗票入口。"
-            ],
+            "warnings": [],
             "sources": [
               {
-                "label": "福岡縣觀光：teamLab光ノ祭2026–2027",
-                "url": "https://www.crossroadfukuoka.jp/event/17386"
+                "label": "武蔵官網",
+                "url": "https://tenjintanyamusashi.owst.jp/"
+              },
+              {
+                "label": "Google Maps",
+                "url": "https://www.google.com/maps/search/?api=1&query=%E9%BB%92%E6%AF%9B%E5%92%8C%E7%89%9B%20%E5%8D%9A%E5%A4%9A%E7%89%9B%E3%81%BE%E3%81%B6%E3%81%97%20%E6%AD%A6%E8%94%B5%20%E5%A4%A9%E7%A5%9E%E5%BA%97"
               }
             ],
             "uncertainty": "",
@@ -441,8 +443,36 @@ window.TRIP_DATA = {
           }
         },
         {
+          "id": "d2-s10",
+          "kind": "food",
+          "name": "🥩晚餐：武蔵 天神店（黑毛和牛牛まぶし）",
+          "time": "17:30",
+          "note": "本日主餐。天神南站旁，渡辺通 5-24-30 地下 1 樓；先吃原味，再加藥味，最後用出汁做茶泡飯。從城跡過來後，吃完回城跡看 teamLab；排隊久就把 teamLab 入場往後挪。",
+          "transit": {
+            "to": "d2-s7",
+            "kind": "subway",
+            "title": "黒毛和牛 博多牛まぶし 武蔵 天神店 → teamLab 福岡城跡 舞鶴公園",
+            "origin": "黒毛和牛 博多牛まぶし 武蔵 天神店",
+            "destination": "teamLab 福岡城跡 舞鶴公園",
+            "summary": "步行至天神站搭空港線到大濠公園站，再依官方入口指引前往。",
+            "steps": [
+              "步行至天神站搭空港線到大濠公園站，再依官方入口指引前往。"
+            ],
+            "warnings": [],
+            "sources": [
+              {
+                "label": "活動資訊",
+                "url": "https://www.crossroadfukuoka.jp/event/17386"
+              }
+            ],
+            "uncertainty": "",
+            "mapReady": true,
+            "from": "d2-s10"
+          }
+        },
+        {
           "id": "d2-s7",
-          "time": "晚上",
+          "time": "約 19:15（彈性）",
           "kind": "sight",
           "name": "✨teamLab 福岡城跡",
           "note": "晚上可去；請按官方開放時間與入場規則。",
@@ -834,7 +864,7 @@ window.TRIP_DATA = {
         },
         {
           "id": "d3-s10",
-          "time": "晚餐候選",
+          "time": "19:15",
           "kind": "food",
           "name": "🍲晚餐 樂天地牛腸鍋 博多駅前店",
           "note": "店名是「樂天地 博多駅前店」，不是其他分店。",
@@ -892,7 +922,9 @@ window.TRIP_DATA = {
       "date": "2026-12-11",
       "dateLabel": "12月11日（週五） ",
       "title": "唐戶市場・皿倉山｜天氣好再走",
-      "highlights": "早餐慢慢吃，不搶早班。唐戶市場＋皿倉山是首選候選：趕不上魚市或天氣不好就減一站。宗像＋宮地嶽是另一條路，宮地嶽順路才去，不和唐戶同一天硬塞。",
+      "highlights": [
+        "早餐優先選魚ト肴（07:00）；想睡飽就吃飯店，不必兩間都吃。唐戶市場＋皿倉山視時間與能見度取捨。宮地嶽只在改走宗像線時順路安排。"
+      ],
       "hotel": {
         "name": "東急ステイ博多",
         "address": "福岡市博多区博多駅南1-11-11"
@@ -907,22 +939,31 @@ window.TRIP_DATA = {
       "stops": [
         {
           "id": "d4-s1",
-          "time": "早上",
+          "time": "07:00（也可吃飯店）",
           "kind": "food",
-          "name": "🍚飯店早餐",
-          "note": "吃完飯再退房，不另排魚市場早餐。",
+          "name": "🐟早餐：魚ト肴 いとおかし",
+          "note": "春吉 3-25-27，早上 7 點開門，有海鮮丼和舟盛。想特地吃就把它當成飯店早餐的替代，不用吃兩次；想睡飽或排太長就回飯店吃，吃完再退房。",
           "transit": {
             "to": "d4-s2",
-            "kind": "subway",
-            "title": "中洲川端駅 → JR博多駅 博多 コインロッカー",
-            "origin": "中洲川端駅",
+            "kind": "mixed",
+            "title": "魚ト肴 いとおかし 春吉３丁目25-27 → JR博多駅 博多 コインロッカー",
+            "origin": "魚ト肴 いとおかし 春吉３丁目25-27",
             "destination": "JR博多駅 博多 コインロッカー",
-            "summary": "空港線到博多，先寄放行李。",
+            "summary": "吃完先回中洲飯店拿行李，再從中洲川端搭空港線往博多寄物；若改吃飯店早餐，退房後直接去博多。",
             "steps": [
-              "往福岡空港方向到博多。"
+              "吃完先回中洲飯店拿行李，再從中洲川端搭空港線往博多寄物；若改吃飯店早餐，退房後直接去博多。"
             ],
             "warnings": [],
-            "sources": [],
+            "sources": [
+              {
+                "label": "魚ト肴官網",
+                "url": "https://itookashi.co.jp/itookashi/"
+              },
+              {
+                "label": "Google Maps",
+                "url": "https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E3%83%88%E8%82%B4%20%E3%81%84%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%97%20%E6%98%A5%E5%90%89%EF%BC%93%E4%B8%81%E7%9B%AE25-27"
+              }
+            ],
             "uncertainty": "",
             "mapReady": true,
             "from": "d4-s1"
@@ -1037,10 +1078,10 @@ window.TRIP_DATA = {
         },
         {
           "id": "d4-s6",
-          "time": "約 19:00 後",
+          "time": "晚餐（看回程）",
           "kind": "food",
-          "name": "🍽️博多站附近晚餐",
-          "note": "就近吃熱食，晚到不特地跨區。",
+          "name": "🍽️博多就近吃／元村炸牛排（天神備案）",
+          "note": "看完夜景較晚就留在博多。若提早回來又想去天神，可吃元村炸牛排；兼虎是另一個選擇，不用連吃。",
           "transit": {
             "to": "d4-s7",
             "kind": "subway",
@@ -1058,10 +1099,10 @@ window.TRIP_DATA = {
         },
         {
           "id": "d4-s7",
-          "time": "晚餐候選",
+          "time": "天神晚餐或宵夜（選配）",
           "kind": "food",
           "name": "🍜麵屋兼虎 天神本店",
-          "note": "天神宵夜只在剛好順路且有胃口才考慮。",
+          "note": "濃厚沾麵，想嚐味兩人可分一碗；已吃元村、排隊太長或回程較晚就跳過。",
           "transit": {
             "to": "d4-s8",
             "kind": "walk",
@@ -1113,7 +1154,9 @@ window.TRIP_DATA = {
       "date": "2026-12-12",
       "dateLabel": "12月12日（週六） ",
       "title": "長濱鮮魚市場・別府地獄",
-      "highlights": "長濱魚市場只在不趕車時順路。到別府先去海地獄、鐵輪；海鮮いづつ可做晚餐候選。",
+      "highlights": [
+        "DACOMECCA 或長濱魚市場擇一順路，不趕掉 Sonic。到別府先去海地獄、鐵輪；晚餐とよ常本店或海鮮いづつ。"
+      ],
       "hotel": {
         "name": "SKY Tower Sweet 4",
         "address": "別府市浜町13-10"
@@ -1133,42 +1176,57 @@ window.TRIP_DATA = {
           "name": "🏨博多站周邊退房・輕裝出發",
           "note": "退房後輕裝出發；先確認是否可寄放，或使用博多站置物櫃。",
           "transit": {
-            "to": "d5-s2",
-            "kind": "subway",
-            "title": "博多站周邊 → 福岡市中央卸売市場鮮魚市場 福岡市中央区長浜3丁目",
-            "origin": "博多站周邊",
-            "destination": "福岡市中央卸売市場鮮魚市場 福岡市中央区長浜3丁目",
-            "summary": "由博多站周邊步行至博多站，搭空港線到赤坂，再步行到市場活動入口。",
+            "to": "d5-s7",
+            "kind": "walk",
+            "title": "JR博多駅 博多口 → DACOMECCA 博多駅前4-14-1",
+            "origin": "JR博多駅 博多口",
+            "destination": "DACOMECCA 博多駅前4-14-1",
+            "summary": "從博多口往博多駅前 4 丁目步行。",
             "steps": [
-              "赤坂站下車，往長浜3丁目鮮魚市場步行。",
-              "市民感謝日入場口依當日現場指示。"
+              "從博多口往博多駅前 4 丁目步行。"
             ],
             "warnings": [],
             "sources": [
               {
-                "label": "福岡市地下鐵路線與方向",
-                "url": "https://subway.city.fukuoka.lg.jp/schedule/"
-              },
-              {
-                "label": "福岡市地下鐵：行李櫃",
-                "url": "https://subway.city.fukuoka.lg.jp/las/?lan=ja"
-              },
-              {
-                "label": "福岡縣：長濱鮮魚市場 12/12",
-                "url": "https://www.crossroadfukuoka.jp/event/16126"
+                "label": "Google Maps",
+                "url": "https://www.google.com/maps/search/?api=1&query=DACOMECCA%20%E5%8D%9A%E5%A4%9A%E9%A7%85%E5%89%8D4-14-1"
               }
             ],
             "uncertainty": "",
-            "mapReady": false,
+            "mapReady": true,
             "from": "d5-s1"
           }
         },
         {
+          "id": "d5-s7",
+          "kind": "food",
+          "name": "🍞DACOMECCA 麵包",
+          "time": "約 09:00（順路）",
+          "note": "博多口步行約 3 分鐘。可買明太子法國麵包或香腸堡；排太長就跳過，早上不硬塞兩個加碼，以搭上 Sonic 為主。",
+          "optional": true,
+          "transit": {
+            "to": "d5-s2",
+            "kind": "subway",
+            "title": "DACOMECCA 博多駅前4-14-1 → 長濱鮮魚市場 福岡市中央区長浜3丁目",
+            "origin": "DACOMECCA 博多駅前4-14-1",
+            "destination": "長濱鮮魚市場 福岡市中央区長浜3丁目",
+            "summary": "回博多站搭空港線到赤坂，再走到市場；沒有餘裕就回博多站等車。",
+            "steps": [
+              "回博多站搭空港線到赤坂，再走到市場；沒有餘裕就回博多站等車。"
+            ],
+            "warnings": [],
+            "sources": [],
+            "uncertainty": "",
+            "mapReady": true,
+            "from": "d5-s7"
+          }
+        },
+        {
           "id": "d5-s2",
-          "time": "09:30",
+          "time": "早上（有餘裕才去）",
           "kind": "sight",
           "name": "🐟長濱鮮魚市場 市民感謝日",
-          "note": "12/12 市民感謝日 09:00–12:00，鮮魚販售至 11:00。搭 11:20 Sonic 的話約 10:20 離開，從市場到博多站仍需步行、搭車與進站。",
+          "note": "市民感謝日：鮮魚販售到 11:00。若搭 11:20 Sonic，建議約 10:20 離開；麵包店排久就不再繞市場。",
           "transit": {
             "to": "d5-s3",
             "kind": "subway",
@@ -1257,15 +1315,24 @@ window.TRIP_DATA = {
           "transit": {
             "to": "d5-s5",
             "kind": "bus",
-            "title": "鉄輪バスセンター  → 海鮮いづつ 別府市楠町5-5",
+            "title": "鐵輪 → 別府市區晚餐",
             "origin": "鉄輪バスセンター ",
-            "destination": "海鮮いづつ 別府市楠町5-5",
-            "summary": "如選海鮮いづつ，回別府市區楠町。",
+            "destination": "とよ常 本店 別府",
+            "summary": "依營業狀況選とよ常本店或海鮮いづつ。",
             "steps": [
-              "從鐵輪搭巴士回別府市區，再步行前往楠町。"
+              "搭往別府站方向的巴士回市區，依選擇的店家步行。"
             ],
             "warnings": [],
-            "sources": [],
+            "sources": [
+              {
+                "label": "Google Maps",
+                "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%88%E5%B8%B8%20%E6%9C%AC%E5%BA%97%20%E5%88%A5%E5%BA%9C"
+              },
+              {
+                "label": "海鮮いづつ地圖",
+                "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%AE%AE%E3%81%84%E3%81%A5%E3%81%A4%20%E5%88%A5%E5%BA%9C"
+              }
+            ],
             "uncertainty": "",
             "mapReady": true,
             "from": "d5-s4"
@@ -1273,24 +1340,33 @@ window.TRIP_DATA = {
         },
         {
           "id": "d5-s5",
-          "time": "晚餐（選配）",
+          "time": "傍晚（選一間）",
           "kind": "food",
-          "name": "🐟晚餐候選：海鮮いづつ",
-          "note": "別府市區海鮮食堂，海鮮丼可請醬汁分開；想改吃天丼，再選とよ常。",
+          "name": "🍤晚餐：とよ常本店／海鮮いづつ",
+          "note": "想吃特上天丼選とよ常本店；想吃海鮮就改海鮮いづつ。兩家擇一，吃完回住宿泡湯。",
           "transit": {
             "to": "d5-s6",
-            "kind": "walk",
-            "title": "海鮮いづつ → 別府住宿區",
-            "origin": "海鮮いづつ",
+            "kind": "mixed",
+            "title": "とよ常 本店 別府 → 別府住宿區",
+            "origin": "とよ常 本店 別府",
             "destination": "別府住宿區",
-            "summary": "晚餐後可依目的地步行或搭車。",
+            "summary": "由晚餐店家前往住宿，步行或依當日時間搭車。",
             "steps": [
-              "晚餐後可依目的地步行或搭車。"
+              "由晚餐店家前往住宿，步行或依當日時間搭車。"
             ],
             "warnings": [],
-            "sources": [],
+            "sources": [
+              {
+                "label": "Google Maps",
+                "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%88%E5%B8%B8%20%E6%9C%AC%E5%BA%97%20%E5%88%A5%E5%BA%9C"
+              },
+              {
+                "label": "海鮮いづつ地圖",
+                "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%AE%AE%E3%81%84%E3%81%A5%E3%81%A4%20%E5%88%A5%E5%BA%9C"
+              }
+            ],
             "uncertainty": "",
-            "mapReady": false,
+            "mapReady": true,
             "from": "d5-s5"
           }
         },
@@ -1518,7 +1594,7 @@ window.TRIP_DATA = {
         },
         {
           "id": "d6-s7",
-          "time": "下午看班次",
+          "time": "16:18（候選）",
           "kind": "transport",
           "name": "🚄Sonic 回博多",
           "note": "JR Sonic 連接博多與別府，出發前查看班次。",
@@ -1703,10 +1779,10 @@ window.TRIP_DATA = {
         },
         {
           "id": "d7-s2",
-          "time": "依機場交通",
+          "time": "07:45–08:00 出發",
           "kind": "transport",
           "name": "🚇博多 → 福岡機場",
-          "note": "從博多搭空港線至國內線，轉免費接駁到國際線；別把候車時間算成零。",
+          "note": "目標約 08:30 抵達國際線航廈。地鐵福岡空港站連國內線，須轉免費接駁去國際線，預留候車時間。",
           "transit": {
             "to": "d7-s3",
             "kind": "mixed",

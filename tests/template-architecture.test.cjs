@@ -33,14 +33,14 @@ test('Fukuoka is a fully independent snapshot of the root guidebook',()=>{
   }
 });
 
-test('data-driven Fukuoka model retains 7 days, 52 unique stops, 52 transit legs and 9 photos',()=>{
+test('data-driven Fukuoka model retains 7 days, 54 unique stops, 54 transit legs and 9 photos',()=>{
   const trip=parseTrip('trips/fukuoka-2026/trip-data.js');
   assert.equal(trip.id,'fukuoka-2026');
   assert.equal(trip.days.length,7);
   assert.equal(trip.reminders.length,10);
   const stops=trip.days.flatMap(d=>d.stops);
-  assert.equal(stops.length,52);
-  assert.equal(new Set(stops.map(s=>s.id)).size,52);
+  assert.equal(stops.length,54);
+  assert.equal(new Set(stops.map(s=>s.id)).size,54);
   assert.equal(new Set(trip.reminders.map(r=>r.id)).size,10);
   assert.equal(trip.days.flatMap(d=>d.photos).length,9);
   for(const day of trip.days) {

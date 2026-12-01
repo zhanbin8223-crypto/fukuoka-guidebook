@@ -35,14 +35,14 @@ test('every day has a real two-column table with a transport host', () => {
     assert.doesNotMatch(t, /<th[^>]*>分類<\/th>/);
   });
   const stops = [...index.matchAll(/data-stop-id="(d\d-s\d+)"/g)].map(m => m[1]);
-  assert.equal(stops.length, 52);
-  assert.equal(new Set(stops).size, 52);
-  assert.equal((index.match(/class="stop-notes"/g)||[]).length,52);
-  assert.equal((index.match(/class="stop-memo"/g)||[]).length,52);
-  assert.equal((index.match(/class="leg-host"/g)||[]).length,52);
+  assert.equal(stops.length, 54);
+  assert.equal(new Set(stops).size, 54);
+  assert.equal((index.match(/class="stop-notes"/g)||[]).length,54);
+  assert.equal((index.match(/class="stop-memo"/g)||[]).length,54);
+  assert.equal((index.match(/class="leg-host"/g)||[]).length,54);
   const context={window:{}};vm.runInNewContext(dataCode,context);
   const legs=context.window.FUKUOKA_TRANSIT.legs;
-  assert.equal(legs.length,52);
+  assert.equal(legs.length,54);
   for(const leg of legs) assert.ok(stops.includes(leg.from), 'missing stop for '+leg.from);
 });
 
@@ -73,4 +73,17 @@ test('public itinerary separates options from private booking state', () => {
   }
   assert.doesNotMatch(index,/data-stop-id="d2-s5"/);
   assert.match(index,/data-stop-id="d2-s4" data-optional="true"/);
+});
+
+test('the home and calendar-enabled journal retain the same new stops and stable IDs', () => {
+  const ctx = {window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'trips/fukuoka-2026/trip-data.js'),'utf8'),ctx);
+  const sheet = ctx.window.TRIP_DATA.days.flatMap(d => d.stops);
+  const ids = [...index.matchAll(/data-stop-id="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(ids.sort(),Array.from(sheet,s=>s.id).sort());
+  for (const [id,name] of [['d2-s10','武蔵'],['d4-s1','いとおかし'],['d5-s7','DACOMECCA']]) {
+    assert.match(index.match(new RegExp('<tr[^>]+data-stop-id="'+id+'"[\\s\\S]*?<\\/tr>'))[0], new RegExp(name));
+    assert.ok(sheet.find(s=>s.id===id).name.includes(name), name);
+  }
+  assert.match(index,/href="\.\/trips\/fukuoka-2026\/template-view.html"/);
 });

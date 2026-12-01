@@ -29,7 +29,7 @@
 
 - `index.html`：七天行程、照片連結、路線示意及版面結構。
 - `guidebook.css`：兩欄排版、手機閱讀、操作與列印樣式。
-- `transit-data.js`：52 段交通資料與來源。`from`保留原站點ID，`to: null`代表當日最後一段，不串接隔天。
+- `transit-data.js`：54 段交通資料與來源。`from`保留原站點ID，`to: null`代表當日最後一段，不串接隔天。
 - `guidebook.js`：打卡、備註、備案、導航、匯入匯出與離線操作。
 - `assets/photos/`：原版10張照片，從HTML拆出，圖片內容保持不變。
 - `sw.js`：快取此網站的HTML、CSS、兩個JS及10張照片；修改資產時同步提高`VERSION`。

@@ -29,10 +29,10 @@ test('paper-style data reader renders every day and active Fukuoka stop',()=>{
     assert.equal(d.querySelectorAll('.reminder').length,10);
     assert.equal(d.querySelectorAll('.gallery figure').length,9);
     assert.equal(d.querySelectorAll('.chapter-head.has-photo .chapter-backdrop').length,6); // image-backed title; Day 7 has no image
-    assert.equal(d.querySelectorAll('.stop').length,51); // The unselected Ikura alternative is hidden.
-    assert.equal(d.querySelectorAll('.transit').length,51);
+    assert.equal(d.querySelectorAll('.stop').length,53); // The unselected Ikura alternative is hidden.
+    assert.equal(d.querySelectorAll('.transit').length,53);
     assert.equal(d.querySelector('h1').textContent,'福岡・別府 7 日');
-    assert.equal(d.querySelectorAll('.stop-right .stop-detail').length,51);
+    assert.equal(d.querySelectorAll('.stop-right .stop-detail').length,53);
     assert.equal(d.querySelectorAll('.reminder.is-complete').length,0);
   }finally{dom.window.close();}
 });
@@ -67,7 +67,7 @@ test('change the dinner choice and skip an optional stop without affecting anoth
     assert.equal(chooser.value,'primary');
     chooser.value='alternate';
     chooser.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
-    assert.equal(d.querySelectorAll('.stop').length,51);
+    assert.equal(d.querySelectorAll('.stop').length,53);
     assert.ok(d.querySelector('.stop[data-stop-id="d6-s9"]'));
     assert.equal(d.querySelector('.stop[data-stop-id="d6-s11"]'),null);
     const skip=d.querySelector('.stop[data-stop-id="d6-s5"] .skip');
