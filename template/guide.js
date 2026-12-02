@@ -255,7 +255,7 @@
       if(stop.optional){const skip=E('button','skip','略過加碼');skip.type='button';skip.addEventListener('click',()=>{state.skipped[stop.id]=true;state.checks[stop.id]=false;write();drawDays();});left.append(skip);}
       const right=E('div','stop-right');right.append(E('div','stop-detail',stop.note||''));
       if (Array.isArray(stop.experience) && stop.experience.length) {
-        const experience = E('details','stop-detail experience-guide');
+        const experience = E('details','experience-guide');
         const summary = E('summary'); summary.append(E('strong','','到現場怎麼玩'));
         experience.append(summary);
         stop.experience.forEach(entry => {
