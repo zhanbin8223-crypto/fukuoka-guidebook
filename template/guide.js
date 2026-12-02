@@ -254,6 +254,24 @@
       left.append(E('div','stop-type '+(stop.kind||'other'),classify(stop)));
       if(stop.optional){const skip=E('button','skip','略過加碼');skip.type='button';skip.addEventListener('click',()=>{state.skipped[stop.id]=true;state.checks[stop.id]=false;write();drawDays();});left.append(skip);}
       const right=E('div','stop-right');right.append(E('div','stop-detail',stop.note||''));
+      if (Array.isArray(stop.experience) && stop.experience.length) {
+        const experience = E('details','stop-detail experience-guide');
+        const summary = E('summary'); summary.append(E('strong','','到現場怎麼玩'));
+        experience.append(summary);
+        stop.experience.forEach(entry => {
+          const paragraph = E('p');
+          paragraph.append(E('strong','',entry.title), E('br'), document.createTextNode(entry.text || ''));
+          if (Array.isArray(entry.links) && entry.links.length) {
+            paragraph.append(E('br'));
+            entry.links.forEach(([label,url],i) => {
+              if (i) paragraph.append(document.createTextNode(' · '));
+              paragraph.append(A(label+' ↗',url));
+            });
+          }
+          experience.append(paragraph);
+        });
+        right.append(experience);
+      }
       const route=routeTo(stop,active[j+1],day);const details=transitDetails(route);if(details)right.append(details);
       const memo=E('input','memo');memo.type='text';memo.placeholder='自己的備註／實際花費';memo.value=typeof state.notes[stop.id]==='string'?state.notes[stop.id]:'';
       memo.addEventListener('input',()=>{state.notes[stop.id]=memo.value;write();});

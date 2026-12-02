@@ -1004,6 +1004,64 @@ window.TRIP_DATA = {
           "kind": "sight",
           "name": "🐟門司港・唐戶市場",
           "note": "博多 → 小倉 → JR 門司港 → 關門聯絡船到唐戶。船程約 5 分；週五活きいき馬関街 10:00–15:00，可只逛不用再吃一頓生魚片。",
+          "experience": [
+            {
+              "title": "唐戶市場｜先看兩攤，再吃同一種魚",
+              "text": "唐戶從 1909 年路邊蔬果攤起步，1924 年有了魚市場；週五的「馬關街」是魚販把魚做成握壽司讓人現吃。看到「ふく」就是下關對河豚的叫法。兩人可以先繞一圈看價格與當日魚種，再各挑一兩貫河豚或當季魚，到港邊邊吃邊看往返的船。沒胃口也不必吃第二頓生魚片。",
+              "links": [
+                [
+                  "市場的由來",
+                  "https://www.karatoichiba.com/about/"
+                ],
+                [
+                  "馬關街攤位",
+                  "https://www.karatoichiba.com/bakangai/"
+                ]
+              ]
+            },
+            {
+              "title": "還有 15–20 分鐘｜市場對面的河豚銅像",
+              "text": "走到亀山八幡宮，找一隻河豚銅像，再回頭看唐戶市場和海峽。剛才是魚攤上看見「ふく」，這裡看的是河豚如何成為下關的象徵；趕船就略過。",
+              "links": [
+                [
+                  "亀山八幡宮地圖",
+                  "https://www.google.com/maps/search/?api=1&query=%E4%BA%80%E5%B1%B1%E5%85%AB%E5%B9%A1%E5%AE%AE%20%E4%B8%8B%E9%96%A2"
+                ],
+                [
+                  "下關觀光介紹",
+                  "https://www.stca-kanko.or.jp/mice/uniquevenue/%E4%BA%80%E5%B1%B1%E5%85%AB%E5%B9%A1%E5%AE%AE/"
+                ]
+              ]
+            },
+            {
+              "title": "門司港｜從船走回鐵路的起點",
+              "text": "回程下船後留 30–45 分鐘：先看舊門司稅關的紅磚與花崗岩，再走回 1914 年的木造門司港站，找月台附近的「0哩」標。稅關管的是海上貨物，車站是九州鐵路起點；兩棟合在一起，看的是港口怎麼把人和貨接進九州。",
+              "links": [
+                [
+                  "舊門司稅關",
+                  "https://mojiko-retoro9.jp/spot/former_moji_customs_bldg/"
+                ],
+                [
+                  "門司港站與 0 哩標",
+                  "https://www.mojiko.info/spot/jrmojiko.html"
+                ]
+              ]
+            },
+            {
+              "title": "想換個市場｜小倉旦過市場（備案）",
+              "text": "從 JR 小倉站步行約 10 分鐘。唐戶偏海鮮屋台，旦過看北九州居民買熟食、蔬菜和漬物；想吃一口在地味，可找用米糠床燉煮的鯖魚或沙丁魚「ぬか炊き」。適合替換唐戶，不用兩個市場都跑。",
+              "links": [
+                [
+                  "旦過市場地圖",
+                  "https://www.google.com/maps/search/?api=1&query=%E6%97%A6%E9%81%8E%E5%B8%82%E5%A0%B4%20%E5%8C%97%E4%B9%9D%E5%B7%9E"
+                ],
+                [
+                  "北九州觀光介紹",
+                  "https://kitakyushucity.guide/spots/detail/e7989e2b-323a-468c-97cc-36697211a8f2"
+                ]
+              ]
+            }
+          ],
           "transit": {
             "to": "d4-s4",
             "kind": "train",
@@ -1032,6 +1090,36 @@ window.TRIP_DATA = {
           "kind": "sight",
           "name": "🚡皿倉山・夜景（看天）",
           "note": "天氣清楚才上山。門司港回 JR 八幡，從山麓搭纜車與斜坡車；平日免費接駁自 16:45 起，想更早可從八幡搭計程車。先確認末班及運行。",
+          "experience": [
+            {
+              "title": "皿倉山｜先找紅橋，再沿著海灣看",
+              "text": "上到展望台，先找洞海灣上紅色的若戶大橋，再沿著海灣辨認工廠燈與住宅街燈。這片工業海岸和八幡製鐵的發展有關；天還沒全黑時先看地形，入夜再看同一個方向，會更容易讀懂這座城市。只想看夜景就搭 16:45 接駁；想看日落就提早到八幡、從車站搭計程車。",
+              "links": [
+                [
+                  "北九州山頂眺望介紹",
+                  "https://www.city.kitakyushu.lg.jp/yahatahigashi/w5100134.html"
+                ],
+                [
+                  "北九州工業港的由來",
+                  "https://www.city.kitakyushu.lg.jp/tobata/file_0010.html"
+                ]
+              ]
+            },
+            {
+              "title": "山頂起霧｜不用再跑八幡",
+              "text": "出發前看纜車官網山頂狀況。看不到城市就把時間留給門司港；想看港灣、天氣又允許時，可在港邊散步或去門司港展望室。接駁回八幡的冬季末班是山麓 20:15，別把下山壓在最後一班。",
+              "links": [
+                [
+                  "纜車與山頂天氣",
+                  "https://www.sarakurayama-cablecar.co.jp/"
+                ],
+                [
+                  "門司港展望室",
+                  "https://mojiko-retoro9.jp/spot/mojiko_retro_observation_room/"
+                ]
+              ]
+            }
+          ],
           "transit": {
             "to": "d4-s5",
             "kind": "train",

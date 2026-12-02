@@ -1,7 +1,7 @@
 /* Offline snapshot for this guidebook only. Bump VERSION when assets change. */
 'use strict';
 
-const VERSION = '2026-12-02-merged';
+const VERSION = '2026-12-03-experience';
 const SCOPE_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = `fukuoka-guidebook-offline:${SCOPE_URL.pathname}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
