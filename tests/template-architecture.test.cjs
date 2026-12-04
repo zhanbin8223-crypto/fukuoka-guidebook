@@ -61,7 +61,8 @@ test('data-driven Fukuoka model retains 7 days, 54 unique stops, 54 transit legs
 test('reusable template is shared, but original Fukuoka HTML is not rewritten by it',()=>{
   const original=get('index.html');
   assert.doesNotMatch(original,/template\/guide\.js/);
-  assert.equal(get('trips/fukuoka-2026/template-view.html').replace(/(trip-data\.js)\?v=[^"]+/, '$1'),get('trips/_starter/index.html'));
+  const normalizeVersions=html=>html.replace(/(trip-data\.js|template\/guide\.js)\?v=[^"]+/g,'$1');
+  assert.equal(normalizeVersions(get('trips/fukuoka-2026/template-view.html')),normalizeVersions(get('trips/_starter/index.html')));
   const reader=get('trips/_starter/index.html');
   assert.match(reader,/src="\.\/trip-data\.js"/);
   assert.match(reader,/src="\.\.\/\.\.\/template\/guide\.js/);

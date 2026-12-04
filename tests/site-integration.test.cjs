@@ -69,7 +69,7 @@ test('public itinerary separates options from private booking state', () => {
     assert.match(page,/唐戶市場/);
     assert.match(page,/皿倉山/);
     assert.match(page,/博多魚がし/);
-    assert.doesNotMatch(page,/吉塚|水炊き ?橙|已訂|未訂|預訂編號|訂位狀態|CI128|CI111/);
+    assert.doesNotMatch(page,/吉塚|水炊き ?橙|預訂編號|訂位確認碼|CI128|CI111/);
   }
   assert.doesNotMatch(index,/data-stop-id="d2-s5"/);
   assert.match(index,/data-stop-id="d2-s4" data-optional="true"/);
@@ -86,4 +86,17 @@ test('the home and calendar-enabled journal retain the same new stops and stable
     assert.ok(sheet.find(s=>s.id===id).name.includes(name), name);
   }
   assert.match(index,/href="\.\/trips\/fukuoka-2026\/template-view.html"/);
+});
+
+test('the restored homepage retains experience notes, approved trip facts and legacy keys', () => {
+  const oldStops = ['d1-s5','d2-s10','d4-s3','d4-s4','d6-s8'];
+  const row = id => index.match(new RegExp('<tr[^>]+data-stop-id="'+id+'"[\\s\\S]*?<\\/tr>'))[0];
+  for (const id of oldStops) assert.ok(row(id));
+  assert.match(row('d1-s5'),/20:00[\s\S]*已訂/);
+  assert.doesNotMatch(row('d1-s5'),/data-optional/);
+  for (const id of ['d4-s3','d4-s4']) assert.match(row(id),/到現場怎麼玩/);
+  assert.match(row('d6-s8'),/明月堂[\s\S]*努努雞[\s\S]*不要帶回台灣/);
+  assert.match(index,/2枚きっぷ（自由席）[\s\S]*¥17,000/);
+  assert.doesNotMatch(index,/JR 指定席請先買好/);
+  assert.match(fs.readFileSync(path.join(root,'guidebook.js'),'utf8'),/STATE_KEY = 'fukuoka-guidebook-v1'/);
 });
