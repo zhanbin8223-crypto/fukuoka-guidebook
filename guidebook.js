@@ -88,8 +88,16 @@
     return imported;
   }
 
+  function weatherAllows(stop, prefs) {
+    const wx = prefs.weather;
+    if (!wx) return true;
+    return !(stop.id === 'd4-s4' && wx[4] === 'rain') &&
+      !(stop.id === 'd6-s2' && wx[6] === 'rain') &&
+      !(stop.id === 'd6-s3' && wx[6] === 'clear');
+  }
+
   function isActive(stop, state, prefs) {
-    return !(state[stop.id] && state[stop.id].skipped) && (!stop.dinner || stop.dinner === prefs.dinner);
+    return weatherAllows(stop, prefs) && !(state[stop.id] && state[stop.id].skipped) && (!stop.dinner || stop.dinner === prefs.dinner);
   }
 
   function daySequence(stops, day, state, prefs) {
@@ -105,6 +113,8 @@
   }
 
   function routeFor(stop, next, legs, stops) {
+    const exact = legs.find(leg => leg.from === stop.id && leg.to === (next ? next.id : null));
+    if (exact) return { ...exact };
     const original = legs.find(leg => leg.from === stop.id);
     if (!original) return null;
     if (original.to === (next ? next.id : null)) return { ...original };
@@ -163,6 +173,27 @@
       name: label.replace(/^(完成|打卡)：/, '').trim(), row };
   });
   const data = window.FUKUOKA_TRANSIT || { legs: [], verifiedAt: '' };
+  const dayWeather = { 4: 'clear', 6: 'rain' };
+  const weatherKey = 'fukuoka-guidebook:weather:v1';
+  try {
+    const stored = JSON.parse(localStorage.getItem(weatherKey) || '{}');
+    for (const day of [4, 6]) {
+      if (stored && ['clear', 'rain'].includes(stored[day])) dayWeather[day] = stored[day];
+    }
+  } catch (_) {}
+  const branchLeg = (from, to, title, origin, destination, steps, sources, mapReady = true) =>
+    ({ from, to, title, origin, destination, steps, kind: 'mixed', summary: '晴雨備案・日本時間',
+       warnings: [], sources, uncertainty: '請以當日運行和站牌為準。', mapReady, verifiedAt: '2026/12/07' });
+  const jr = {label: 'JR 九州市內時刻', url: 'https://www.jrkyushu-timetable.jp/'};
+  const ferry = {label: '關門聯絡船', url: 'https://www.kanmon-kisen.co.jp/route/kanmon.html'};
+  const bus = (n, file) => ({label: '龜之井巴士 ' + n, url: 'https://kamenoibus.com/scheduled_tt/pdf/202603/' + file + '.pdf'});
+  const weatherLegs = [
+    branchLeg('d4-s3', 'd4-s5', '不經皿倉山：門司港 → 博多', 'JR 門司港駅', 'JR 博多駅', ['如果還在唐戶，先搭關門聯絡船回門司港，約 5 分鐘。', '從 JR 門司港往博多，有直達班次就不換車；否則依看板在小倉轉乘，不用在八幡下車。'], [ferry, jr]),
+    branchLeg('d6-s1', 'd6-s2', '別府站西口① → 鶴見岳', '別府駅西口', '別府ロープウェイ', ['西口① 搭 09:30 的 36 號，09:52 抵纜車站。'], [bus(36, '36e')]),
+    branchLeg('d6-s1', 'd6-s3', '別府站東口⑤ → 血池地獄', '別府駅東口', '血の池地獄', ['東口⑤ 搭 10:18 的 26／26A，10:48 抵血池。'], [bus('26／26A', '26e')]),
+    branchLeg('d6-s2', 'd6-s4', '鶴見岳 → 別府站西口 → 鐵輪', '別府ロープウェイ', '地獄蒸し工房 鉄輪', ['11:20 從纜車站搭車，11:43 抵別府站西口。', '西口③ 搭 12:15 的 7 號，12:32 抵鐵輪②。'], [bus(36, '36e'), bus(7, '7e')]),
+    branchLeg('d6-s4', 'd6-s7', '鐵輪① → 別府站西口 → Sonic', '鉄輪バス停', '別府駅西口', ['鐵輪① 搭車頭顯示 5 號的 14:58 班，15:14 下車。', '取行李後搭 16:18 Sonic 自由席；沒搭上可改 16:52。'], [bus(5, '5-41e'), jr])
+  ];
   const storageStatus = document.getElementById('storage-status');
   const offlineStatus = document.getElementById('offline-status');
   let storageProblem = '';
@@ -240,7 +271,7 @@
     stops.forEach(stop => {
       const item = state[stop.id] || {};
       const row = stop.row;
-      row.hidden = Boolean(stop.dinner && stop.dinner !== prefs.dinner);
+      row.hidden = !weatherAllows(stop, { weather: dayWeather }) || Boolean(stop.dinner && stop.dinner !== prefs.dinner);
       row.classList.toggle('done', item.done === true);
       row.classList.toggle('is-skipped', item.skipped === true);
       const check = row.querySelector('.stop-check');
@@ -265,7 +296,7 @@
   }
   function renderProgress() {
     document.querySelectorAll('.day-progress').forEach(bar => {
-      const sequence = daySequence(stops, Number(bar.dataset.day), state, prefs);
+      const sequence = daySequence(stops, Number(bar.dataset.day), state, { ...prefs, weather: dayWeather });
       const done = sequence.filter(stop => state[stop.id] && state[stop.id].done).length;
       bar.querySelector('.done-count').textContent = done;
       bar.querySelector('.total-count').textContent = sequence.length;
@@ -281,7 +312,7 @@
   }
   function renderLegs() {
     for (let day = 1; day <= 7; day++) {
-      const sequence = daySequence(stops, day, state, prefs);
+      const sequence = daySequence(stops, day, state, { ...prefs, weather: dayWeather });
       stops.filter(stop => stop.day === day).forEach(stop => {
         const host = stop.row.querySelector('.leg-host');
         const wasOpen = Boolean(host.querySelector('details[open]'));
@@ -291,7 +322,7 @@
           if (state[stop.id] && state[stop.id].skipped) host.append(element('p', 'leg-meta', '已略過；上一站的交通已改接下一個保留的地點。'));
           return;
         }
-        const leg = routeFor(stop, sequence[index + 1], data.legs, stops);
+        const leg = routeFor(stop, sequence[index + 1], [...weatherLegs, ...data.legs], stops);
         if (!leg) { host.append(element('p', 'leg-warning', '交通資料尚未載入，請重新連線開啟手冊。')); return; }
         const details = element('details', 'leg-details');
         details.open = wasOpen;
@@ -492,6 +523,20 @@
   window.addEventListener('afterprint', () => { printDetails.forEach(([node, open]) => { node.open = open; }); });
   document.getElementById('print-guide').addEventListener('click', () => window.print());
 
-  applyPreferences(); refresh(); updateToday();
+  function renderWeather() {
+    document.querySelectorAll('[data-weather-day]').forEach(node => {
+      node.hidden = dayWeather[node.dataset.weatherDay] !== node.dataset.weatherShow;
+    });
+    document.querySelectorAll('[data-weather-choice]').forEach(node => {
+      node.value = dayWeather[node.dataset.weatherChoice];
+    });
+  }
+  document.querySelectorAll('[data-weather-choice]').forEach(node => node.addEventListener('change', () => {
+    if (!['clear', 'rain'].includes(node.value)) return;
+    dayWeather[node.dataset.weatherChoice] = node.value;
+    try { localStorage.setItem(weatherKey, JSON.stringify(dayWeather)); } catch (_) {}
+    renderWeather(); refresh();
+  }));
+  renderWeather(); applyPreferences(); refresh(); updateToday();
   if (storageProblem) status(storageProblem, true);
 })();

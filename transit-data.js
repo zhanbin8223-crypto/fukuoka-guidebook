@@ -812,8 +812,8 @@ window.FUKUOKA_TRANSIT = {
           "url": "https://www.jrkyushu.co.jp/english/guide/ticket_types.html"
         },
         {
-          "label": "JR九州：Sonic 早特3與改票規定",
-          "url": "https://www.jrkyushu.co.jp/railway/netyoyaku/route/oita/"
+          "label": "JR 九州：2枚きっぷ（自由席）",
+          "url": "https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/05/13/20260513_Review_of_the_two_ticket_system.pdf#page=2"
         }
       ],
       "uncertainty": "",
@@ -1008,8 +1008,8 @@ window.FUKUOKA_TRANSIT = {
           "url": "https://www.jrkyushu.co.jp/english/train/sonic.html"
         },
         {
-          "label": "JR九州早特變更與誤車規定",
-          "url": "https://www.jrkyushu.co.jp/railway/netyoyaku/cancel/index.html"
+          "label": "JR 九州：2枚きっぷ（自由席）",
+          "url": "https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/05/13/20260513_Review_of_the_two_ticket_system.pdf#page=2"
         }
       ],
       "uncertainty": "",
@@ -1033,12 +1033,12 @@ window.FUKUOKA_TRANSIT = {
           "url": "https://www.jrkyushu.co.jp/english/train/sonic.html"
         },
         {
-          "label": "JR九州早特變更與誤車規定",
-          "url": "https://www.jrkyushu.co.jp/railway/netyoyaku/cancel/index.html"
+          "label": "JR 九州：2枚きっぷ（自由席）",
+          "url": "https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/05/13/20260513_Review_of_the_two_ticket_system.pdf#page=2"
         },
         {
-          "label": "JR九州：Sonic 早特3與改票規定",
-          "url": "https://www.jrkyushu.co.jp/railway/netyoyaku/route/oita/"
+          "label": "JR 九州：2枚きっぷ（自由席）",
+          "url": "https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/05/13/20260513_Review_of_the_two_ticket_system.pdf#page=2"
         }
       ],
       "uncertainty": "",
