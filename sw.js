@@ -1,7 +1,7 @@
 /* Offline snapshot for this guidebook only. Bump VERSION when assets change. */
 'use strict';
 
-const VERSION = '2026-12-12-beppu-sonic23-v1';
+const VERSION = '2026-12-12-beppu-local-walks-v1';
 const SCOPE_URL = new URL(self.registration.scope);
 const CACHE_PREFIX = `fukuoka-guidebook-offline:${SCOPE_URL.pathname}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
